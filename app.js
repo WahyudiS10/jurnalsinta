@@ -242,12 +242,13 @@
                     <h3 class="card-title" title="${escapeHtml(j.nama)}">${escapeHtml(j.nama)}</h3>
                     <span class="badge ${badgeClass}">${rankText}</span>
                 </div>
-                <div class="card-publisher">${escapeHtml(j.penerbit || 'Penerbit tidak diketahui')}</div>
+                <div class="card-publisher">${escapeHtml(j.penerbit || j.sja_publisher || 'Penerbit tidak diketahui')}</div>
                 <div class="card-scopes">
                     ${(j.scope || []).slice(0, 3).map(s => `<span class="scope-tag">${escapeHtml(s)}</span>`).join('')}
                 </div>
                 <div class="card-footer">
                     ${frekBadge}
+                    ${getScopusMeta(j)}
                     ${getApcBadge(j)}
                     <a href="${escapeHtml(j.link)}" target="_blank" class="visit-btn" onclick="event.stopPropagation()">
                         Buka <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -324,6 +325,20 @@
         return '';
     }
 
+    function getScopusMeta(j) {
+        let meta = '';
+        if (j.sja_citescore) meta += `<span class="meta-tag" title="CiteScore">C${j.sja_citescore}</span>`;
+        if (j.sja_sjr) meta += `<span class="meta-tag" title="SJR">S${j.sja_sjr}</span>`;
+        if (j.sja_snip) meta += `<span class="meta-tag" title="SNIP">N${j.sja_snip}</span>`;
+        const oaStatus = j.sja_oa_status || j.sja_open_access_dhimmel;
+        if (oaStatus && oaStatus !== '0') meta += `<span class="meta-tag meta-oa" title="${escapeHtml(oaStatus)}">OA</span>`;
+        if (j.sja_languages) {
+            const langs = String(j.sja_languages).split(';').map(l => l.trim()).filter(Boolean);
+            if (langs.length) meta += `<span class="meta-tag meta-lang" title="${escapeHtml(langs.join(', '))}">${langs.slice(0, 3).join(' ')}</span>`;
+        }
+        return meta;
+    }
+
     function showEmptyState(message) {
         const container = $('#journalsGrid');
         if (container) {
@@ -354,12 +369,18 @@
                 <div class="info-item"><span class="label">APC</span><span class="value">${j.apc_value ? (Number(j.apc_value) === 0 ? 'Gratis' : 'Rp ' + Number(j.apc_value).toLocaleString('id-ID')) : '-'}</span></div>
                 <div class="info-item"><span class="label">Frekuensi</span><span class="value">${escapeHtml(j.frekuensi || '-')}</span></div>
                 <div class="info-item"><span class="label">Fast Track</span><span class="value">${Number(j.fast_track) === 1 ? '<span class="badge fast-track-badge">Ya</span>' : 'Tidak'}</span></div>
-                <div class="info-item"><span class="label">Bahasa</span><span class="value">${escapeHtml(j.bahasa || '-')}</span></div>
+                <div class="info-item"><span class="label">Bahasa</span><span class="value">${escapeHtml(j.bahasa || j.sja_languages || '-')}</span></div>
                 <div class="info-item"><span class="label">ISSN (E)</span><span class="value">${escapeHtml(j.e_issn || '-')}</span></div>
                 <div class="info-item"><span class="label">ISSN (P)</span><span class="value">${escapeHtml(j.p_issn || '-')}</span></div>
                 <div class="info-item"><span class="label">H5 Index</span><span class="value">${escapeHtml(j.h5_index ? String(j.h5_index) : '-')}</span></div>
                 <div class="info-item"><span class="label">Citations</span><span class="value">${escapeHtml(j.citations ? String(j.citations) : '-')}</span></div>
                 <div class="info-item"><span class="label">Data Update</span><span class="value">${j.updated_at ? j.updated_at.slice(0,10) : '-'}</span></div>
+                ${j.sja_citescore ? `<div class="info-item"><span class="label">CiteScore</span><span class="value">${escapeHtml(j.sja_citescore)}</span></div>` : ''}
+                ${j.sja_sjr ? `<div class="info-item"><span class="label">SJR</span><span class="value">${escapeHtml(j.sja_sjr)}</span></div>` : ''}
+                ${j.sja_snip ? `<div class="info-item"><span class="label">SNIP</span><span class="value">${escapeHtml(j.sja_snip)}</span></div>` : ''}
+                ${j.sja_oa_status ? `<div class="info-item"><span class="label">Open Access</span><span class="value">${escapeHtml(j.sja_oa_status)}</span></div>` : ''}
+                ${j.sja_asjc_codes ? `<div class="info-item"><span class="label">ASJC Codes</span><span class="value">${escapeHtml(j.sja_asjc_codes)}</span></div>` : ''}
+                ${j.sja_coverage ? `<div class="info-item"><span class="label">Coverage</span><span class="value">${escapeHtml(j.sja_coverage)}</span></div>` : ''}
             </div>
             <h4 style="margin-bottom: 0.75rem;">Focus & Scope:</h4>
             <div class="scope-list">
