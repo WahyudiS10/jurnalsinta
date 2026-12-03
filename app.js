@@ -101,20 +101,33 @@
   // ============================================================
   // DATA LOADING
   // ============================================================
-  function loadData() {
-    // SINTA
-    if (window.JURNAL_DATA && window.JURNAL_DATA.journals) {
-      state.sinta.journals = window.JURNAL_DATA.journals;
-      state.sinta.filtered = [...state.sinta.journals];
-      state.sinta.total = state.sinta.journals.length;
+  async function loadData() {
+    try {
+      const [sintaResp, scopusResp] = await Promise.all([
+        fetch('jurnal.json'),
+        fetch('jurnal_scopus.json')
+      ]);
+      
+      const sintaData = await sintaResp.json();
+      const scopusData = await scopusResp.json();
+
+      if (sintaData && sintaData.journals) {
+        state.sinta.journals = sintaData.journals;
+        state.sinta.filtered = [...state.sinta.journals];
+        state.sinta.total = state.sinta.journals.length;
+      }
+      
+      if (scopusData && scopusData.journals) {
+        state.scopus.journals = scopusData.journals;
+        state.scopus.filtered = [...state.scopus.journals];
+        state.scopus.total = state.scopus.journals.length;
+      }
+      
+      initUI();
+    } catch (err) {
+      console.error('Error loading data:', err);
+      showToast('Gagal memuat data jurnal. Silakan refresh halaman.', 'error');
     }
-    // Scopus
-    if (window.JURNAL_SCOPUS && window.JURNAL_SCOPUS.journals) {
-      state.scopus.journals = window.JURNAL_SCOPUS.journals;
-      state.scopus.filtered = [...state.scopus.journals];
-      state.scopus.total = state.scopus.journals.length;
-    }
-    initUI();
   }
 
   // ============================================================
