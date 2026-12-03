@@ -39,7 +39,7 @@
         { id: 202, nama: 'Jurnal Pendidikan: Teori, Penelitian', penerbit: 'UM', sinta: null, scopus_rank: null, apc: '0', bahasa: 'ID, EN', scope: ['Education'], link: 'https://doaj.org', updated_at: '2026-01-01' }
     ];
 
- 
+  
     async function init() {
         showLoading(true);
         try {
@@ -103,7 +103,7 @@
             });
     }
 
-   
+    
     function normalizeSinta(journals) {
         return journals.map(j => ({
             ...j,
@@ -112,6 +112,7 @@
             link: j.link || '#',
             bahasa: j.bahasa || 'Indonesia',
             scope: Array.isArray(j.scope) ? j.scope : [],
+            fast_track: !!j.fast_track,
             updated_at: j.updated_at || ''
         }));
     }
@@ -124,6 +125,7 @@
             link: j.link || '#',
             bahasa: j.bahasa || 'English',
             scope: Array.isArray(j.scope) ? j.scope : [],
+            fast_track: !!j.fast_track,
             updated_at: j.updated_at || ''
         }));
     }
@@ -137,8 +139,24 @@
             link: j.link || 'https://doaj.org',
             bahasa: j.bahasa || 'EN',
             scope: Array.isArray(j.scope) ? j.scope : [],
+            fast_track: false,
             updated_at: j.updated_at || ''
         }));
+    }
+
+    // Hitung frekuensi dari frekuensi_bulan atau frekuensi_raw
+    function getFrekuensiCount(j) {
+        if (Array.isArray(j.frekuensi_bulan) && j.frekuensi_bulan.length > 0) {
+            return j.frekuensi_bulan.length;
+        }
+        if (j.frekuensi_raw) {
+            const raw = String(j.frekuensi_raw).toLowerCase();
+            if (raw.includes('continuous') || raw.includes('kontinu')) return 0;
+            if (raw === 'n/a' || raw === '') return -1;
+            const parts = raw.split(';').filter(x => x.trim());
+            return parts.length;
+        }
+        return -1;
     }
 
     
@@ -189,6 +207,7 @@
     function renderCard(j) {
         const badgeClass = getBadgeClass(j);
         const rankText = getRankText(j);
+        const frekBadge = getFrekuensiBadge(j);
 
         return `
             <div class="journal-card" data-id="${j.id}">
@@ -201,6 +220,7 @@
                     ${(j.scope || []).slice(0, 3).map(s => `<span class="scope-tag">${escapeHtml(s)}</span>`).join('')}
                 </div>
                 <div class="card-footer">
+                    ${frekBadge}
                     ${getApcBadge(j)}
                     <a href="${escapeHtml(j.link)}" target="_blank" class="visit-btn" onclick="event.stopPropagation()">
                         Buka <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -208,6 +228,29 @@
                 </div>
             </div>
         `;
+    }
+
+    function getFrekuensiBadge(j) {
+        const count = getFrekuensiCount(j);
+        const isContinuous = count === 0 && (j.frekuensi_raw || '').toLowerCase().includes('continuous');
+        const isUnknown = count === -1;
+        const isFastTrack = j.fast_track === true;
+
+        if (isFastTrack) {
+            return '<span class="frek-badge frek-fast">Fast Track</span>';
+        }
+        if (isContinuous) {
+            return '<span class="frek-badge frek-continuous">Continuous</span>';
+        }
+        if (isUnknown) {
+            return '<span class="frek-badge frek-unknown">? Frekuensi</span>';
+        }
+        if (count > 0) {
+            const labels = { 2: 'Semesteran', 3: 'Tri-bulanan', 4: 'Kuartalan', 6: 'Dwi-bulanan', 12: 'Bulanan' };
+            const label = labels[count] || `${count}x/tahun`;
+            return `<span class="frek-badge frek-${count}">${label}</span>`;
+        }
+        return '';
     }
 
     function escapeHtml(text) {
@@ -268,7 +311,13 @@
             <div class="detail-grid">
                 <div class="info-item"><span class="label">Peringkat</span><span class="value">${getRankText(j)}</span></div>
                 <div class="info-item"><span class="label">APC</span><span class="value">${j.apc_value ? (Number(j.apc_value) === 0 ? 'Gratis' : 'Rp ' + Number(j.apc_value).toLocaleString('id-ID')) : '-'}</span></div>
+                <div class="info-item"><span class="label">Frekuensi</span><span class="value">${escapeHtml(j.frekuensi || '-')}</span></div>
+                <div class="info-item"><span class="label">Fast Track</span><span class="value">${j.fast_track ? '<span class="badge fast-track-badge">Ya</span>' : 'Tidak'}</span></div>
                 <div class="info-item"><span class="label">Bahasa</span><span class="value">${escapeHtml(j.bahasa || '-')}</span></div>
+                <div class="info-item"><span class="label">ISSN (E)</span><span class="value">${escapeHtml(j.e_issn || '-')}</span></div>
+                <div class="info-item"><span class="label">ISSN (P)</span><span class="value">${escapeHtml(j.p_issn || '-')}</span></div>
+                <div class="info-item"><span class="label">H5 Index</span><span class="value">${escapeHtml(j.h5_index ? String(j.h5_index) : '-')}</span></div>
+                <div class="info-item"><span class="label">Citations</span><span class="value">${escapeHtml(j.citations ? String(j.citations) : '-')}</span></div>
                 <div class="info-item"><span class="label">Data Update</span><span class="value">${j.updated_at ? j.updated_at.slice(0,10) : '-'}</span></div>
             </div>
             <h4 style="margin-bottom: 0.75rem;">Focus & Scope:</h4>
@@ -293,7 +342,7 @@
         }
     }
 
-   
+    
     function bindEvents() {
         // Tab switching
         $$('.nav-item').forEach(btn => {
@@ -338,6 +387,18 @@
         const filterScopusRank = $('#filterScopusRank');
         if (filterScopusRank) {
             filterScopusRank.onchange = () => { applyInternalFilters(); render(); };
+        }
+
+        // Filter Frekuensi Sinta
+        const filterFrekuensiSinta = $('#filterFrekuensiSinta');
+        if (filterFrekuensiSinta) {
+            filterFrekuensiSinta.onchange = () => { applyInternalFilters(); render(); };
+        }
+
+        // Filter Frekuensi Scopus
+        const filterFrekuensiScopus = $('#filterFrekuensiScopus');
+        if (filterFrekuensiScopus) {
+            filterFrekuensiScopus.onchange = () => { applyInternalFilters(); render(); };
         }
 
        
@@ -410,6 +471,41 @@
                 list = list.filter(j => !j.apc_value || Number(j.apc_value) === 0);
             } else if (apcFilter === 'paid') {
                 list = list.filter(j => j.apc_value && Number(j.apc_value) > 0);
+            }
+        }
+
+        // Frekuensi Filter (per tab)
+        const frekFilterId = state.currentTab === 'sinta' ? 'filterFrekuensiSinta' : 
+                             state.currentTab === 'scopus' ? 'filterFrekuensiScopus' : null;
+        if (frekFilterId) {
+            const frekFilter = document.getElementById(frekFilterId)?.value;
+            if (frekFilter) {
+                list = list.filter(j => {
+                    const count = getFrekuensiCount(j);
+                    const isContinuous = count === 0 && (j.frekuensi_raw || '').toLowerCase().includes('continuous');
+                    const isUnknown = count === -1;
+                    
+                    switch (frekFilter) {
+                        case 'semesteran':
+                            return count === 2;
+                        case 'tri_bulanan':
+                            return count === 3;
+                        case 'kuartalan':
+                            return count === 4;
+                        case 'dwi_bulanan':
+                            return count === 6;
+                        case 'bulanan':
+                            return count === 12;
+                        case 'continuous':
+                            return isContinuous;
+                        case 'tidak_diketahui':
+                            return isUnknown;
+                        case 'fast_track':
+                            return j.fast_track === true;
+                        default:
+                            return true;
+                    }
+                });
             }
         }
 

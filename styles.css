@@ -653,3 +653,37 @@ body {
         max-width: 100%;
     }
 }
+
+/* --- FREKUENSI BADGES --- */
+.frek-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.frek-2 { background: rgba(34,197,94,0.15); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+.frek-3 { background: rgba(59,130,246,0.15); color: #3b82f6; border: 1px solid rgba(59,130,246,0.2); }
+.frek-4 { background: rgba(249,115,22,0.15); color: #f97316; border: 1px solid rgba(249,115,22,0.2); }
+.frek-6 { background: rgba(139,92,246,0.15); color: #8b5cf6; border: 1px solid rgba(139,92,246,0.2); }
+.frek-12 { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+
+.frek-continuous { background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.2); }
+.frek-unknown { background: rgba(148,163,184,0.15); color: #94a3b8; border: 1px solid rgba(148,163,184,0.2); }
+.frek-fast { background: rgba(244,114,182,0.15); color: #f472b6; border: 1px solid rgba(244,114,182,0.2); }
+
+/* Fast track badge in modal */
+.fast-track-badge {
+    background: rgba(244,114,182,0.2) !important;
+    color: #f472b6 !important;
+    border: 1px solid rgba(244,114,182,0.3) !important;
+    padding: 0.25rem 0.75rem !important;
+    border-radius: 99px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+}

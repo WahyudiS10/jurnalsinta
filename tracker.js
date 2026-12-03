@@ -6,7 +6,7 @@
    
     const CONFIG = {
       
-        logEndpoint: 'https://jurnalfinder-proxy.wahyudisofyan8999.workers.dev/log-visit',
+        logEndpoint: 'https://jurnalfinder-proxy.wahyudisofyan899.workers.dev/log-visit',
        
         fallbackEndpoint: 'https://api.jurnal.kelasdata.my.id/github-log',
        
