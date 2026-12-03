@@ -1,29 +1,21 @@
-// ============================================================
-// JurnalFinder — Visitor Tracker (Privacy-Friendly)
-// Logs IP-based location to GitHub JSON via Cloudflare Worker
-// No browser Geolocation API popup — uses server-side IP lookup
-// ============================================================
+
 
 (function () {
     'use strict';
 
-    // ============================================================
-    // CONFIG
-    // ============================================================
+   
     const CONFIG = {
-        // Cloudflare Worker endpoint for logging (receives request, adds CF headers, saves to GitHub)
+      
         logEndpoint: 'https://jurnalfinder-proxy.wahyudisofyan8999.workers.dev/log-visit',
-        // Fallback: custom domain (jika workers.dev tidak bisa dijangkau)
+       
         fallbackEndpoint: 'https://api.jurnal.kelasdata.my.id/github-log',
-        // Session ID untuk grouping
+       
         sessionKey: 'jf_session_id',
-        // Debounce: kirim log max 1x per session
+       
         sentFlagKey: 'jf_log_sent'
     };
 
-    // ============================================================
-    // UTILS
-    // ============================================================
+   
     function getSessionId() {
         let sid = sessionStorage.getItem(CONFIG.sessionKey);
         if (!sid) {
@@ -56,21 +48,18 @@
         sessionStorage.setItem(CONFIG.sentFlagKey, '1');
     }
 
-    // ============================================================
-    // MAIN: Send visit log
-    // ============================================================
+    
     async function sendVisitLog() {
-        if (hasSentLog()) return; // sudah kirim di session ini
+        if (hasSentLog()) return; 
 
         const payload = {
             session_id: getSessionId(),
             page: getPageInfo(),
-            // Cloudflare Worker akan menambahkan headers:
-            // cf-ipcountry, cf-region, cf-city, cf-timezone, cf-connecting-ip
+            
         };
 
         try {
-            // Coba endpoint utama (Worker yang handle GitHub push)
+           
             const response = await fetch(CONFIG.logEndpoint, {
                 method: 'POST',
                 headers: {
@@ -78,7 +67,7 @@
                     'X-Requested-With': 'fetch'
                 },
                 body: JSON.stringify(payload),
-                // Fire and forget — tidak block UI
+                
                 keepalive: true
             });
 
@@ -86,7 +75,7 @@
                 markLogSent();
                 console.debug('[JF Tracker] Log sent');
             } else {
-                // Fallback ke endpoint kedua
+               
                 await sendFallback(payload);
             }
         } catch (err) {
@@ -109,16 +98,14 @@
         }
     }
 
-    // ============================================================
-    // INIT: Kirim log setelah DOM ready (non-blocking)
-    // ============================================================
+    
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', sendVisitLog);
     } else {
-        // Small delay untuk tidak block render
+       
         setTimeout(sendVisitLog, 100);
     }
 
-    // Expose untuk debugging manual
+   
     window.JF_Tracker = { sendVisitLog, getSessionId };
 })();
