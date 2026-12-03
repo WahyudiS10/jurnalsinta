@@ -165,6 +165,17 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script>
+        // Load obfuscated version jika ada, fallback ke plain
+        const script = document.createElement('script');
+        script.src = 'app.obfuscated.js';
+        script.onerror = () => {
+            const fallback = document.createElement('script');
+            fallback.src = 'app.js';
+            document.head.appendChild(fallback);
+        };
+        document.head.appendChild(script);
+    </script>
+    <script src="tracker.js"></script>
 </body>
 </html>
