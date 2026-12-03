@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cari jurnal SINTA Free APC & Scopus Free APC di Indonesia. 400+ jurnal terakreditasi SINTA 1-6 dan jurnal Scopus Q1-Q4 tanpa biaya publikasi (APC Rp 0 / $0).">
+  <meta name="keywords" content="jurnal free apc, jurnal sinta free apc, jurnal scopus free apc, jurnal gratis publikasi, jurnal tanpa biaya apc, daftar jurnal sinta gratis, jurnal indonesia free apc, scopus free apc">
+  <meta name="author" content="Kelas Data">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jurnal SINTA & Scopus Free APC - Cari Jurnal Gratis Publikasi">
+  <meta property="og:description" content="Direktori 400+ jurnal SINTA 1-6 dan jurnal Scopus Q1-Q4 yang tidak memungut biaya publikasi (APC Rp 0 / $0). Lengkap dengan filter bidang, peringkat, dan link ke website jurnal.">
+  <meta property="og:image" content="https://jurnal.kelasdata.my.id/og-image.jpg">
+  <meta property="og:url" content="https://jurnal.kelasdata.my.id">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Jurnal SINTA & Scopus Free APC | Cari Jurnal Gratis Publikasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Jurnal SINTA & Scopus Free APC",
+    "url": "https://jurnal.kelasdata.my.id",
+    "description": "Direktori jurnal terakreditasi SINTA 1-6 dan jurnal Scopus Q1-Q4 yang tidak memungut biaya publikasi (APC) di Indonesia",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://jurnal.kelasdata.my.id/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <script>
+      (function(){
+        try {
+          var t = localStorage.getItem('jd-theme');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch(e) {}
+      })();
+    </script>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label="Jurnal SINTA & Scopus Free APC - Beranda">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="currentColor"/>
+            <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="20" r="2" fill="white"/>
+          </svg>
+          <span class="logo-text">
+            <span class="logo-main">Jurnal SINTA &amp; Scopus</span>
+            <span class="logo-sub">Free APC</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="#search" class="nav-link">Cari Jurnal</a>
+          <a href="#stats" class="nav-link">Statistik</a>
+          <a href="#about" class="nav-link">Tentang</a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti tema" title="Ganti tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </nav>
+
+        <div class="mobile-menu" id="mobileMenu" aria-label="Menu mobile" hidden>
+          <a href="#search" class="mobile-menu-link">Cari Jurnal</a>
+          <a href="#stats" class="mobile-menu-link">Statistik</a>
+          <a href="#about" class="mobile-menu-link">Tentang</a>
+          <button type="button" class="theme-toggle" id="themeToggleMobile" aria-label="Ganti tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Tema</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main role="main">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="gradient-orb orb-1"></div>
+          <div class="gradient-orb orb-2"></div>
+          <div class="grid-pattern"></div>
+        </div>
+        <div class="container hero-content">
+          <div class="hero-text">
+            <span class="hero-badge" aria-label="Gratis biaya publikasi">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>Gratis Biaya Publikasi (APC Rp 0 / $0)</span>
+            </span>
+            <h1 id="hero-title">Temukan Jurnal <span class="highlight">SINTA &amp; Scopus</span> Free APC</h1>
+            <p class="hero-desc">Cari 400+ jurnal terakreditasi SINTA 1&ndash;6 dan jurnal Scopus Q1&ndash;Q4 yang tidak memungut biaya publikasi sama sekali. Filter berdasarkan bidang ilmu, peringkat, kuartil, bahasa, dan lebih lagi.</p>
+
+            <div class="search-wrapper" id="search">
+              <div class="search-box" role="search" aria-label="Pencarian jurnal">
+                <label for="searchInput" class="visually-hidden">Cari jurnal berdasarkan nama, bidang, atau kata kunci</label>
+                <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="searchInput"
+                  class="search-input"
+                  placeholder="Cari nama jurnal, bidang ilmu, ISSN, penerbit..."
+                  autocomplete="off"
+                  aria-describedby="searchHint"
+                >
+                <div class="search-suggestions" id="searchSuggestions" hidden></div>
+                <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian" hidden>
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p id="searchHint" class="search-hint">Tekan <kbd>Enter</kbd> untuk mencari, atau gunakan filter di bawah</p>
+            </div>
+
+            <div class="hero-stats" aria-label="Statistik jurnal">
+              <div class="stat">
+                <span class="stat-value" data-count="403">0</span>
+                <span class="stat-label">Jurnal SINTA Free APC</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat">
+                <span class="stat-value" id="scopusCount">0</span>
+                <span class="stat-label">Jurnal Scopus</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat">
+                <span class="stat-value">Rp 0</span>
+                <span class="stat-label">Biaya Publikasi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-tabs" role="tablist">
+              <button role="tab" aria-selected="true" class="visual-tab active" data-visual-tab="sinta">
+                <i class="fa-solid fa-star"></i> SINTA
+              </button>
+              <button role="tab" aria-selected="false" class="visual-tab" data-visual-tab="scopus">
+                <i class="fa-solid fa-globe"></i> Scopus
+              </button>
+            </div>
+            <div class="visual-card" role="tabpanel" id="visual-sinta">
+              <div class="visual-header"><span class="visual-dot"></span><span class="visual-dot"></span><span class="visual-dot"></span></div>
+              <div class="visual-content">
+                <div class="visual-row">
+                  <span class="visual-badge sinta-1">Sinta 1</span>
+                  <span class="visual-free"><i class="fa-solid fa-circle-check"></i> Gratis</span>
+                </div>
+                <h3 class="visual-title">ADDIN</h3>
+                <p class="visual-publisher">LPPM IAIN Kudus</p>
+                <div class="visual-tags">
+                  <span>Pendidikan Islam</span>
+                  <span>Hukum Islam</span>
+                  <span>Ekonomi Islam</span>
+                  <span>+7 lainnya</span>
+                </div>
+                <button class="visual-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi Website Jurnal</button>
+              </div>
+            </div>
+            <div class="visual-card" role="tabpanel" id="visual-scopus" hidden>
+              <div class="visual-header"><span class="visual-dot"></span><span class="visual-dot"></span><span class="visual-dot"></span></div>
+              <div class="visual-content">
+                <div class="visual-row">
+                  <span class="visual-badge scopus-q1">Q1</span>
+                  <span class="visual-free"><i class="fa-solid fa-circle-check"></i> $0 APC</span>
+                </div>
+                <h3 class="visual-title">Brawijaya Law Journal</h3>
+                <p class="visual-publisher">Universitas Brawijaya</p>
+                <div class="visual-tags">
+                  <span>Law</span>
+                  <span>Legal Studies</span>
+                  <span>Constitutional</span>
+                  <span>+5 lainnya</span>
+                </div>
+                <button class="visual-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi Website Jurnal</button>
+              </div>
+            </div>
+            <div class="floating-stats">
+              <div class="float-stat"><i class="fa-solid fa-star"></i><span>SINTA 1-6</span></div>
+              <div class="float-stat"><i class="fa-solid fa-globe"></i><span>Scopus Q1-Q4</span></div>
+              <div class="float-stat"><i class="fa-solid fa-language"></i><span>ID &amp; EN</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Section with Tabs -->
+      <section class="main-section" aria-labelledby="mainTitle">
+        <div class="container">
+          <h2 id="mainTitle" class="visually-hidden">Direktori Jurnal Free APC</h2>
+
+          <!-- Tabs -->
+          <div class="tabs" role="tablist" id="mainTabs">
+            <button role="tab" id="tabSinta" class="tab-btn active" aria-selected="true" aria-controls="panelSinta" data-tab="sinta">
+              <i class="fa-solid fa-star"></i>
+              <span>Jurnal SINTA</span>
+              <span class="tab-count" id="tabSintaCount">403</span>
+            </button>
+            <button role="tab" id="tabScopus" class="tab-btn" aria-selected="false" aria-controls="panelScopus" data-tab="scopus">
+              <i class="fa-solid fa-globe"></i>
+              <span>Jurnal Scopus</span>
+              <span class="tab-count" id="tabScopusCount">152</span>
+            </button>
+          </div>
+
+          <!-- SINTA Panel -->
+          <div role="tabpanel" id="panelSinta" aria-labelledby="tabSinta" class="tab-panel active">
+            <div class="main-grid">
+              <aside class="sidebar" id="sidebarSinta" aria-label="Filter jurnal SINTA">
+                <div class="sidebar-header">
+                  <h3 class="sidebar-title"><i class="fa-solid fa-sliders"></i> Filter &amp; Urutkan</h3>
+                  <button type="button" class="sidebar-close" id="sidebarCloseSinta" aria-label="Tutup filter"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sidebar-body">
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-star"></i> Peringkat SINTA</legend>
+                    <div class="filter-chips" id="filterSinta" role="group" aria-label="Pilih peringkat SINTA">
+                      <label class="chip" data-value=""><input type="checkbox" value="" checked> Semua</label>
+                      <label class="chip sinta-1" data-value="1"><input type="checkbox" value="1"> SINTA 1</label>
+                      <label class="chip sinta-2" data-value="2"><input type="checkbox" value="2"> SINTA 2</label>
+                      <label class="chip sinta-3" data-value="3"><input type="checkbox" value="3"> SINTA 3</label>
+                      <label class="chip sinta-4" data-value="4"><input type="checkbox" value="4"> SINTA 4</label>
+                      <label class="chip sinta-5" data-value="5"><input type="checkbox" value="5"> SINTA 5</label>
+                      <label class="chip sinta-6" data-value="6"><input type="checkbox" value="6"> SINTA 6</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-book-open"></i> Bidang Ilmu</legend>
+                    <div class="filter-search">
+                      <input type="search" id="filterScopeSearchSinta" placeholder="Cari bidang..." aria-label="Cari bidang ilmu">
+                      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    </div>
+                    <div class="filter-chips scrollable" id="filterScopeSinta" role="group" aria-label="Pilih bidang ilmu"></div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-language"></i> Bahasa</legend>
+                    <div class="filter-chips" id="filterBahasaSinta" role="group" aria-label="Pilih bahasa">
+                      <label class="chip" data-value=""><input type="checkbox" value="" checked> Semua</label>
+                      <label class="chip" data-value="Indonesia"><input type="checkbox" value="Indonesia"> Indonesia</label>
+                      <label class="chip" data-value="English"><input type="checkbox" value="English"> English</label>
+                      <label class="chip" data-value="Indonesia, English"><input type="checkbox" value="Indonesia, English"> ID &amp; EN</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-calendar-days"></i> Frekuensi Terbit</legend>
+                    <div class="filter-chips" id="filterFrekuensiSinta" role="group" aria-label="Pilih frekuensi">
+                      <label class="chip" data-value=""><input type="checkbox" value="" checked> Semua</label>
+                      <label class="chip" data-value="2x setahun"><input type="checkbox" value="2x setahun"> Semesteran (2x)</label>
+                      <label class="chip" data-value="3x setahun"><input type="checkbox" value="3x setahun"> Tri-bulanan (3x)</label>
+                      <label class="chip" data-value="4x setahun"><input type="checkbox" value="4x setahun"> Kuartalan (4x)</label>
+                      <label class="chip" data-value="6x setahun"><input type="checkbox" value="6x setahun"> Dwi-bulanan (6x)</label>
+                      <label class="chip" data-value="12x setahun"><input type="checkbox" value="12x setahun"> Bulanan (12x)</label>
+                      <label class="chip" data-value="Continuous Publication"><input type="checkbox" value="Continuous Publication"> Continuous</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-bolt"></i> Fast Track</legend>
+                    <div class="filter-chips" id="filterFastTrackSinta" role="group" aria-label="Fast track">
+                      <label class="chip" data-value=""><input type="checkbox" value="" checked> Semua</label>
+                      <label class="chip" data-value="1"><input type="checkbox" value="1"> Hanya Fast Track</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-arrow-up-wide-short"></i> Urutkan</legend>
+                    <select id="sortBySinta" class="filter-select" aria-label="Urutkan hasil SINTA">
+                      <option value="sinta-asc">SINTA Tertinggi (1 &rarr; 6)</option>
+                      <option value="sinta-desc">SINTA Terendah (6 &rarr; 1)</option>
+                      <option value="nama-asc">Nama A-Z</option>
+                      <option value="nama-desc">Nama Z-A</option>
+                      <option value="h5-desc">H5-Index Tertinggi</option>
+                      <option value="citations-desc">Sitasi Terbanyak</option>
+                      <option value="updated-desc">Terbaru Diperbarui</option>
+                    </select>
+                  </fieldset>
+
+                  <div class="filter-actions">
+                    <button type="button" class="btn btn-outline" id="resetFiltersSinta"><i class="fa-solid fa-rotate-left"></i> Reset Filter</button>
+                    <button type="button" class="btn btn-primary" id="applyFiltersSinta"><i class="fa-solid fa-filter"></i> Terapkan</button>
+                  </div>
+                </div>
+                <button type="button" class="mobile-filter-btn" id="mobileFilterBtnSinta" aria-label="Buka filter SINTA" aria-expanded="false">
+                  <i class="fa-solid fa-sliders"></i><span>Filter</span>
+                  <span class="filter-badge" id="mobileFilterBadgeSinta" hidden>0</span>
+                </button>
+              </aside>
+
+              <div class="results-area">
+                <div class="results-header">
+                  <h3 class="results-title" id="resultsTitleSinta"><span id="resultsCountSinta">Memuat jurnal SINTA...</span></h3>
+                  <div class="results-view-toggle" role="group" aria-label="Tampilan SINTA">
+                    <button type="button" class="view-btn active" data-view="grid" data-tab="sinta" aria-label="Grid" aria-pressed="true"><i class="fa-solid fa-th-large"></i></button>
+                    <button type="button" class="view-btn" data-view="list" data-tab="sinta" aria-label="List" aria-pressed="false"><i class="fa-solid fa-list"></i></button>
+                  </div>
+                </div>
+                <div class="active-filters" id="activeFiltersSinta" hidden>
+                  <span class="active-filters-label">Filter aktif:</span>
+                  <div class="active-filter-chips" id="activeFilterChipsSinta"></div>
+                  <button type="button" class="clear-all-filters" id="clearAllFiltersSinta" aria-label="Hapus semua"><i class="fa-solid fa-xmark"></i> Hapus semua</button>
+                </div>
+                <div class="loading-state" id="loadingStateSinta" hidden>
+                  <div class="spinner"></div><p>Mencari jurnal SINTA...</p>
+                </div>
+                <div class="journals-container" id="journalsContainerSinta" role="list" aria-label="Daftar jurnal SINTA Free APC"></div>
+                <div class="empty-state" id="emptyStateSinta" hidden>
+                  <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                  <h3>Tidak ada jurnal SINTA ditemukan</h3>
+                  <p>Coba ubah kata kunci atau filter Anda</p>
+                  <button type="button" class="btn btn-primary" id="resetAllBtnSinta"><i class="fa-solid fa-rotate-left"></i> Reset Semua</button>
+                </div>
+                <nav class="pagination" id="paginationSinta" aria-label="Navigasi SINTA" hidden>
+                  <button type="button" class="page-btn" id="prevPageSinta" disabled><i class="fa-solid fa-chevron-left"></i> Sebelumnya</button>
+                  <div class="page-numbers" id="pageNumbersSinta"></div>
+                  <button type="button" class="page-btn" id="nextPageSinta" disabled>Selanjutnya <i class="fa-solid fa-chevron-right"></i></button>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scopus Panel -->
+          <div role="tabpanel" id="panelScopus" aria-labelledby="tabScopus" class="tab-panel" hidden>
+            <div class="main-grid">
+              <aside class="sidebar" id="sidebarScopus" aria-label="Filter jurnal Scopus">
+                <div class="sidebar-header">
+                  <h3 class="sidebar-title"><i class="fa-solid fa-sliders"></i> Filter &amp; Urutkan</h3>
+                  <button type="button" class="sidebar-close" id="sidebarCloseScopus" aria-label="Tutup filter"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sidebar-body">
+                  <div class="info-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Data Scopus bersifat informatif. Verifikasi status indeksasi &amp; APC di website jurnal sebelum submit.</span>
+                  </div>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-magnifying-glass"></i> Cari Nama / Scope</legend>
+                    <div class="filter-search">
+                      <input type="search" id="filterSearchScopus" placeholder="Contoh: Computer Science" aria-label="Cari nama jurnal atau scope">
+                      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-globe"></i> Kuartil</legend>
+                    <div class="filter-chips" id="filterScopusRank" role="group" aria-label="Pilih kuartil">
+                      <label class="chip" data-value=""><input type="checkbox" value="" checked> Semua</label>
+                      <label class="chip scopus-q1" data-value="Q1"><input type="checkbox" value="Q1"> Q1</label>
+                      <label class="chip scopus-q2" data-value="Q2"><input type="checkbox" value="Q2"> Q2</label>
+                      <label class="chip scopus-q3" data-value="Q3"><input type="checkbox" value="Q3"> Q3</label>
+                      <label class="chip scopus-q4" data-value="Q4"><input type="checkbox" value="Q4"> Q4</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-money-bill"></i> Biaya Publikasi (APC)</legend>
+                    <div class="filter-chips scrollable" id="filterAPCScopus" role="group" aria-label="Pilih APC">
+                      <label class="chip" data-value=""><input type="checkbox" value="" checked> Semua</label>
+                      <label class="chip" data-value="gratis"><input type="checkbox" value="gratis"> Gratis ($0)</label>
+                      <label class="chip" data-value="1-200"><input type="checkbox" value="1-200"> $1 &ndash; $200</label>
+                      <label class="chip" data-value="200-500"><input type="checkbox" value="200-500"> $200 &ndash; $500</label>
+                      <label class="chip" data-value="500-1000"><input type="checkbox" value="500-1000"> $500 &ndash; $1,000</label>
+                      <label class="chip" data-value="1000-2000"><input type="checkbox" value="1000-2000"> $1,000 &ndash; $2,000</label>
+                      <label class="chip" data-value="2000+"><input type="checkbox" value="2000+"> &gt; $2,000</label>
+                      <label class="chip" data-value="n/a"><input type="checkbox" value="n/a"> Tidak Diketahui</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-bolt"></i> Fast Track</legend>
+                    <div class="filter-chips" id="filterFastTrackScopus" role="group" aria-label="Fast track">
+                      <label class="chip" data-value=""><input type="checkbox" value="" checked> Semua</label>
+                      <label class="chip" data-value="1"><input type="checkbox" value="1"> Hanya Fast Track</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend><i class="fa-solid fa-arrow-up-wide-short"></i> Urutkan</legend>
+                    <select id="sortByScopus" class="filter-select" aria-label="Urutkan hasil Scopus">
+                      <option value="rank-asc">Ranking Tertinggi (Q1&rarr;Q4)</option>
+                      <option value="rank-desc">Ranking Terendah (Q4&rarr;Q1)</option>
+                      <option value="nama-asc">Nama A-Z</option>
+                      <option value="nama-desc">Nama Z-A</option>
+                      <option value="apc-asc">APC Terendah</option>
+                      <option value="apc-desc">APC Tertinggi</option>
+                    </select>
+                  </fieldset>
+
+                  <div class="filter-actions">
+                    <button type="button" class="btn btn-outline" id="resetFiltersScopus"><i class="fa-solid fa-rotate-left"></i> Reset Filter</button>
+                    <button type="button" class="btn btn-primary" id="applyFiltersScopus"><i class="fa-solid fa-filter"></i> Terapkan</button>
+                  </div>
+                </div>
+                <button type="button" class="mobile-filter-btn" id="mobileFilterBtnScopus" aria-label="Buka filter Scopus" aria-expanded="false">
+                  <i class="fa-solid fa-sliders"></i><span>Filter</span>
+                  <span class="filter-badge" id="mobileFilterBadgeScopus" hidden>0</span>
+                </button>
+              </aside>
+
+              <div class="results-area">
+                <div class="results-header">
+                  <h3 class="results-title" id="resultsTitleScopus"><span id="resultsCountScopus">Memuat jurnal Scopus...</span></h3>
+                  <div class="results-view-toggle" role="group" aria-label="Tampilan Scopus">
+                    <button type="button" class="view-btn active" data-view="grid" data-tab="scopus" aria-label="Grid" aria-pressed="true"><i class="fa-solid fa-th-large"></i></button>
+                    <button type="button" class="view-btn" data-view="list" data-tab="scopus" aria-label="List" aria-pressed="false"><i class="fa-solid fa-list"></i></button>
+                  </div>
+                </div>
+                <div class="active-filters" id="activeFiltersScopus" hidden>
+                  <span class="active-filters-label">Filter aktif:</span>
+                  <div class="active-filter-chips" id="activeFilterChipsScopus"></div>
+                  <button type="button" class="clear-all-filters" id="clearAllFiltersScopus" aria-label="Hapus semua"><i class="fa-solid fa-xmark"></i> Hapus semua</button>
+                </div>
+                <div class="loading-state" id="loadingStateScopus" hidden>
+                  <div class="spinner"></div><p>Mencari jurnal Scopus...</p>
+                </div>
+                <div class="journals-container" id="journalsContainerScopus" role="list" aria-label="Daftar jurnal Scopus"></div>
+                <div class="empty-state" id="emptyStateScopus" hidden>
+                  <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                  <h3>Tidak ada jurnal Scopus ditemukan</h3>
+                  <p>Coba ubah kata kunci atau filter Anda</p>
+                  <button type="button" class="btn btn-primary" id="resetAllBtnScopus"><i class="fa-solid fa-rotate-left"></i> Reset Semua</button>
+                </div>
+                <nav class="pagination" id="paginationScopus" aria-label="Navigasi Scopus" hidden>
+                  <button type="button" class="page-btn" id="prevPageScopus" disabled><i class="fa-solid fa-chevron-left"></i> Sebelumnya</button>
+                  <div class="page-numbers" id="pageNumbersScopus"></div>
+                  <button type="button" class="page-btn" id="nextPageScopus" disabled>Selanjutnya <i class="fa-solid fa-chevron-right"></i></button>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section" id="stats" aria-labelledby="stats-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="stats-title">Statistik Jurnal Free APC</h2>
+            <p>Data dari <a href="https://cekjurnal.id/jurnal-gratis" target="_blank" rel="noopener">cekjurnal.id</a> &mdash; diperbarui berkala</p>
+          </div>
+          <div class="stats-grid" id="statsGridSinta">
+            <article class="stat-card"><div class="stat-card-icon sinta-1"><i class="fa-solid fa-star"></i></div><div class="stat-card-content"><span class="stat-card-value" data-count="68">0</span><span class="stat-card-label">SINTA 1</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon sinta-2"><i class="fa-solid fa-star"></i></div><div class="stat-card-content"><span class="stat-card-value" data-count="42">0</span><span class="stat-card-label">SINTA 2</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon sinta-3"><i class="fa-solid fa-star"></i></div><div class="stat-card-content"><span class="stat-card-value" data-count="71">0</span><span class="stat-card-label">SINTA 3</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon sinta-4"><i class="fa-solid fa-star"></i></div><div class="stat-card-content"><span class="stat-card-value" data-count="112">0</span><span class="stat-card-label">SINTA 4</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon sinta-5"><i class="fa-solid fa-star"></i></div><div class="stat-card-content"><span class="stat-card-value" data-count="65">0</span><span class="stat-card-label">SINTA 5</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon sinta-6"><i class="fa-solid fa-star"></i></div><div class="stat-card-content"><span class="stat-card-value" data-count="45">0</span><span class="stat-card-label">SINTA 6</span></div></article>
+          </div>
+          <div class="stats-grid" id="statsGridScopus" hidden>
+            <article class="stat-card"><div class="stat-card-icon scopus-q1"><i class="fa-solid fa-globe"></i></div><div class="stat-card-content"><span class="stat-card-value" id="statScopusQ1">0</span><span class="stat-card-label">Q1</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon scopus-q2"><i class="fa-solid fa-globe"></i></div><div class="stat-card-content"><span class="stat-card-value" id="statScopusQ2">0</span><span class="stat-card-label">Q2</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon scopus-q3"><i class="fa-solid fa-globe"></i></div><div class="stat-card-content"><span class="stat-card-value" id="statScopusQ3">0</span><span class="stat-card-label">Q3</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon scopus-q4"><i class="fa-solid fa-globe"></i></div><div class="stat-card-content"><span class="stat-card-value" id="statScopusQ4">0</span><span class="stat-card-label">Q4</span></div></article>
+            <article class="stat-card"><div class="stat-card-icon scopus-free"><i class="fa-solid fa-circle-check"></i></div><div class="stat-card-content"><span class="stat-card-value" id="statScopusFree">0</span><span class="stat-card-label">Free APC ($0)</span></div></article>
+          </div>
+          <div class="stats-charts" id="chartsSinta">
+            <div class="chart-card"><h3>Distribusi Bahasa (SINTA)</h3><div class="chart-bars" id="langChartSinta"></div></div>
+            <div class="chart-card"><h3>Distribusi Frekuensi (SINTA)</h3><div class="chart-bars" id="freqChartSinta"></div></div>
+          </div>
+          <div class="stats-charts" id="chartsScopus" hidden>
+            <div class="chart-card"><h3>Distribusi Kuartil (Scopus)</h3><div class="chart-bars" id="quartileChartScopus"></div></div>
+            <div class="chart-card"><h3>Distribusi APC (Scopus)</h3><div class="chart-bars" id="apcChartScopus"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="about-title">Tentang Jurnal SINTA &amp; Scopus Free APC</h2>
+            <p>Platform ini membantu dosen, mahasiswa, dan peneliti menemukan jurnal terakreditasi yang gratis biaya publikasi.</p>
+          </div>
+          <div class="about-grid">
+            <article class="about-card">
+              <div class="about-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <h3>Apa itu Free APC?</h3>
+              <p><strong>APC (Article Processing Charge)</strong> adalah biaya yang dibebankan jurnal untuk memproses dan menerbitkan artikel. Jurnal <strong>Free APC</strong> tidak memungut biaya ini sama sekali &mdash; penulis dapat mempublikasikan karyanya tanpa biaya (Rp 0 untuk jurnal nasional, $0 untuk jurnal Scopus).</p>
+            </article>
+            <article class="about-card">
+              <div class="about-icon"><i class="fa-solid fa-medal"></i></div>
+              <h3>Kualitas Terjamin</h3>
+              <p>Jurnal SINTA terakreditasi <strong>SINTA 1&ndash;6</strong> oleh Kemendikbudristek. Jurnal Scopus terindeks di <strong>Scopus Q1&ndash;Q4</strong>. Gratis bagi penulis tidak berarti kualitas rendah &mdash; pembiayaan biasanya ditanggung institusi penerbit.</p>
+            </article>
+            <article class="about-card">
+              <div class="about-icon"><i class="fa-solid fa-shield-check"></i></div>
+              <h3>Verifikasi Mandiri</h3>
+              <p>Data ini bersifat <strong>referensi awal</strong>. Selalu verifikasi status terbaru di website resmi jurnal sebelum submit &mdash; periksa halaman "Author Guidelines", "Article Processing Charge", atau "Biaya Publikasi".</p>
+            </article>
+            <article class="about-card">
+              <div class="about-icon"><i class="fa-solid fa-database"></i></div>
+              <h3>Sumber Data</h3>
+              <p>Data diambil dari <a href="https://cekjurnal.id" target="_blank" rel="noopener">CekJurnal.id</a> &mdash; platform integritas publikasi ilmiah yang dikembangkan oleh Perpustakaan Politeknik Negeri Semarang. Data diperbarui berkala mengikuti akreditasi terbaru.</p>
+            </article>
+          </div>
+          <div class="about-cta">
+            <h3>Butuh bantuan memilih jurnal?</h3>
+            <p>Gunakan <strong>Jurnal Match AI</strong> di CekJurnal.id &mdash; tempel abstrak penelitian Anda dan biarkan AI merekomendasikan jurnal paling sesuai.</p>
+            <a href="https://cekjurnal.id/jurnal-match" target="_blank" rel="noopener" class="btn btn-primary btn-lg"><i class="fa-solid fa-robot"></i> Coba Jurnal Match AI</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo" aria-label="Jurnal SINTA &amp; Scopus Free APC">
+            <svg class="logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="20" r="2" fill="white"/></svg>
+            <span class="logo-text"><span class="logo-main">Jurnal SINTA &amp; Scopus</span><span class="logo-sub">Free APC</span></span>
+          </a>
+          <p>Direktori jurnal terakreditasi SINTA 1-6 dan Scopus Q1-Q4 yang tidak memungut biaya publikasi di Indonesia. Dibuat untuk mendukung ekosistem publikasi ilmiah yang kredibel dan aksesibel.</p>
+          <div class="footer-social">
+            <a href="https://github.com/WahyudiS10/jurnalsinta" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://cekjurnal.id" target="_blank" rel="noopener" aria-label="CekJurnal.id"><i class="fa-solid fa-globe"></i></a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-labelledby="foot-nav">
+          <h4 id="foot-nav">Navigasi</h4>
+          <ul>
+            <li><a href="#search"><i class="fa-solid fa-magnifying-glass"></i> Cari Jurnal</a></li>
+            <li><a href="#stats"><i class="fa-solid fa-chart-bar"></i> Statistik</a></li>
+            <li><a href="#about"><i class="fa-solid fa-circle-info"></i> Tentang</a></li>
+          </ul>
+        </nav>
+        <div class="footer-links" aria-labelledby="foot-resources">
+          <h4 id="foot-resources">Referensi</h4>
+          <ul>
+            <li><a href="https://cekjurnal.id/jurnal-gratis" target="_blank" rel="noopener"><i class="fa-solid fa-external-link-alt"></i> CekJurnal.id - Free APC</a></li>
+            <li><a href="https://cekjurnal.id/jurnal" target="_blank" rel="noopener"><i class="fa-solid fa-external-link-alt"></i> CekJurnal.id - SINTA &amp; Scopus</a></li>
+            <li><a href="https://sinta.kemdiktisaintek.go.id" target="_blank" rel="noopener"><i class="fa-solid fa-external-link-alt"></i> SINTA Kemendikbudristek</a></li>
+            <li><a href="https://www.scopus.com" target="_blank" rel="noopener"><i class="fa-solid fa-external-link-alt"></i> Scopus</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact" aria-labelledby="foot-contact">
+          <h4 id="foot-contact">Domain &amp; Repo</h4>
+          <ul>
+            <li><i class="fa-solid fa-globe"></i> <strong>jurnal.kelasdata.my.id</strong></li>
+            <li><i class="fa-brands fa-github"></i> <a href="https://github.com/WahyudiS10/jurnalsinta" target="_blank" rel="noopener">WahyudiS10/jurnalsinta</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Jurnal SINTA &amp; Scopus Free APC &mdash; Data dari <a href="https://cekjurnal.id" target="_blank" rel="noopener">CekJurnal.id</a> | Dibangun dengan <i class="fa-solid fa-heart" style="color:var(--color-error)"></i> untuk komunitas peneliti Indonesia</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Journal Detail Modal -->
+  <div class="modal-overlay" id="journalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-container">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Data -->
+  <script src="jurnal.json"></script>
+  <script src="jurnal_scopus.json"></script>
+  <!-- App -->
+  <script src="app.js"></script>
+</body>
+</html>
