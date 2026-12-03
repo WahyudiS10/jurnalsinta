@@ -145,16 +145,47 @@
     $('btnLogout').onclick = () => location.reload();
 
     // ============================================================
-    // KONFIGURASI CORS
+    // KONFIGURASI PROXY
     // ============================================================
-    // cekjurnal.id memblokir request dari browser lain (CORS).
-    // Gunakan CORS proxy (allorigins.win) untuk menembusnya.
-    const CORS_PROXY = 'https://api.allorigins.win/get?url=';
-    // Jika proxy lambat, bisa ganti dengan:
-    //   'https://corsproxy.io/?url='
-    // atau buat Cloudflare Worker gratis khusus untuk Anda.
-    const CECJURNAL_API = 'https://cekjurnal.id/api/jurnal.php';
-    const DOAJ_API = 'https://doaj.org/api/v4/search/journals';
+    // Cloudflare Worker (disarankan) - lebih cepat & stabil
+    // Deploy: dashboard.cloudflare.com → Workers & Pages → Create
+    // Paste isi worker.js, set custom domain: api.jurnal.kelasdata.my.id
+    const PROXY_URL = 'https://api.jurnal.kelasdata.my.id'; // Ganti sesuai domain worker Anda
+    // Fallback ke allorigins.win jika Worker belum di-deploy
+    const FALLBACK_PROXY = 'https://api.allorigins.win/get?url=';
+    
+    const $ = (id) => document.getElementById(id);
+    const logBox = $('statusBox');
+
+    function log(msg, type = 'info') {
+        logBox.style.display = 'block';
+        const div = document.createElement('div');
+        div.className = `log-entry log-${type}`;
+        div.textContent = `> ${msg}`;
+        logBox.appendChild(div);
+        logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    // Deteksi proxy mana yang aktif
+    let activeProxy = 'allorigins';
+    try {
+        const r = await fetch(`${PROXY_URL}/health`, { method: 'GET' });
+        if (r.ok) { activeProxy = 'cloudflare'; console.log('Cloudflare Worker aktif'); }
+    } catch(e) {
+        console.log('Worker tidak tersedia, pakai allorigins');
+    }
+
+    $('btnLogin').onclick = () => {
+        const pass = $('adminPass').value;
+        if (pass === 'adminjurnal123') {
+            $('loginSection').style.display = 'none';
+            $('adminSection').style.display = 'block';
+        } else {
+            alert('Kunci akses salah!');
+        }
+    };
+
+    $('btnLogout').onclick = () => location.reload();
 
     $('btnSync').onclick = async () => {
         const token = $('ghToken').value;
@@ -163,19 +194,20 @@
         $('btnSync').disabled = true;
         logBox.innerHTML = '';
         log('Memulai proses sinkronisasi...', 'info');
+        log(`Proxy aktif: ${activeProxy === 'cloudflare' ? 'Cloudflare Worker' : 'AllOrigins'}`, 'info');
 
         try {
-            // 1. Fetch SINTA Free APC (via proxy untuk hindari CORS)
-            log('Mengambil data SINTA Free APC dari CekJurnal (via proxy)...');
+            // 1. Fetch SINTA Free APC
+            log('Mengambil data SINTA Free APC...');
             const sintaData = await fetchAllCekJurnal('apc=gratis');
             log(`Berhasil mengambil ${sintaData.length} jurnal SINTA.`, 'success');
 
-            // 2. Fetch Scopus (via proxy)
-            log('Mengambil data Scopus dari CekJurnal (via proxy)...');
+            // 2. Fetch Scopus
+            log('Mengambil data Scopus...');
             const scopusData = await fetchAllCekJurnal('include_scopus=1&scopus_lengkap=1');
             log(`Berhasil mengambil ${scopusData.length} jurnal Scopus.`, 'success');
 
-            // 3. Fetch DOAJ (DOAJ mengizinkan CORS, tanpa proxy)
+            // 3. Fetch DOAJ
             log('Mengambil data DOAJ (Jurnal Indonesia No-APC)...');
             const doajData = await fetchDOAJ();
             log(`Berhasil mengambil ${doajData.length} jurnal dari DOAJ.`, 'success');
@@ -213,25 +245,38 @@
     };
 
     // ============================================================
-    // FETCH CECJURNAL VIA CORS PROXY
+    // FETCH CECJURNAL VIA PROXY
     // ============================================================
+    async function fetchCekJurnalUrl(query, page) {
+        const targetUrl = `https://cekjurnal.id/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
+        
+        if (activeProxy === 'cloudflare') {
+            // Worker route: /cekjurnal/api/jurnal.php?
+            const cfUrl = `${PROXY_URL}/cekjurnal/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
+            const r = await fetch(cfUrl);
+            if (!r.ok) throw new Error(`CF Worker HTTP ${r.status}`);
+            return r.json();
+        } else {
+            // AllOrigins fallback
+            const proxyUrl = FALLBACK_PROXY + encodeURIComponent(targetUrl);
+            const r = await fetch(proxyUrl);
+            if (!r.ok) throw new Error(`Proxy HTTP ${r.status}`);
+            const proxyData = await r.json();
+            return JSON.parse(proxyData.contents);
+        }
+    }
+
     async function fetchAllCekJurnal(query) {
         let all = [];
         let page = 1;
         while (page <= 10) {
-            const targetUrl = `${CECJURNAL_API}?action=list&${query}&per_page=100&page=${page}`;
-            const proxyUrl = CORS_PROXY + encodeURIComponent(targetUrl);
-            
-            const r = await fetch(proxyUrl);
-            if (!r.ok) throw new Error(`Proxy HTTP ${r.status}`);
-            const proxyData = await r.json();
-            const jsonStr = proxyData.contents;
-            const d = JSON.parse(jsonStr);
+            const d = await fetchCekJurnalUrl(query, page);
 
             if (!d.success || !d.data || d.data.length === 0) break;
             all = all.concat(d.data.map(mapCekJurnal));
             if (all.length >= d.total) break;
             page++;
+            await new Promise(r => setTimeout(r, 500)); // rate limit 500ms
         }
         return all;
     }
@@ -260,14 +305,19 @@
     }
 
     // ============================================================
-    // FETCH DOAJ (v4, CORS aman)
+    // FETCH DOAJ (v4)
     // ============================================================
     async function fetchDOAJ() {
         let all = [];
         let page = 1;
         const pageSize = 200;
         while (page <= 5) {
-            const url = `${DOAJ_API}/indonesia?pageSize=${pageSize}&page=${page}`;
+            let url;
+            if (activeProxy === 'cloudflare') {
+                url = `${PROXY_URL}/doaj/v4/search/journals/indonesia?pageSize=${pageSize}&page=${page}`;
+            } else {
+                url = `https://doaj.org/api/v4/search/journals/indonesia?pageSize=${pageSize}&page=${page}`;
+            }
             const r = await fetch(url);
             if (!r.ok) throw new Error(`DOAJ HTTP ${r.status}`);
             const d = await r.json();
@@ -296,6 +346,7 @@
             });
             if (all.length >= (d.total || 0)) break;
             page++;
+            await new Promise(r => setTimeout(r, 500));
         }
         return all;
     }
