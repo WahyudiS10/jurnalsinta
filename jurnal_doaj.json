@@ -1,8 +1,8 @@
 {
   "meta": {
-    "last_sync": "2026-12-03T09:58:28.736Z",
-    "total": 20,
-    "source": "doaj.org"
+    "last_sync": "2026-12-03T15:19:08.598Z",
+    "total": 107,
+    "source": "DOAJ"
   },
   "journals": [
     {
@@ -13,11 +13,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Renewable energy sources"
       ],
-      "updated_at": "2026-10-06T03:22:27Z"
+      "updated_at": "2026-10-06"
     },
     {
       "id": "000e412540f3439ea5c661e38986710a",
@@ -27,12 +32,17 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "ID, EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Education",
         "Education (General)"
       ],
-      "updated_at": "2026-09-17T10:42:28Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "0043218855474097973a8dd5f19997b5",
@@ -42,11 +52,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Medicine (General)"
       ],
-      "updated_at": "2026-09-17T10:46:25Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "016e0de8b4744ee1a7104cf054261f16",
@@ -56,11 +71,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "General Works"
       ],
-      "updated_at": "2026-09-17T10:41:27Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "01bc04a4cb014f99972ae0411970cb19",
@@ -70,12 +90,17 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Computer engineering. Computer hardware",
         "Electric apparatus and materials. Electric circuits. Electric networks"
       ],
-      "updated_at": "2026-09-17T10:39:37Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "01d0883ca40a423282086f304b80e361",
@@ -85,11 +110,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "The Bible"
       ],
-      "updated_at": "2026-09-17T10:54:51Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "020707d5885b4edab59a25af1cedc1dd",
@@ -99,11 +129,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Recreation. Leisure"
       ],
-      "updated_at": "2026-09-17T10:46:53Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "0210cb52e0ab48aa9f3350cd0e6ae033",
@@ -113,11 +148,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Water supply for domestic and industrial purposes"
       ],
-      "updated_at": "2026-09-17T10:52:40Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "0248b87e793745fb88d1baf03f4f27d7",
@@ -127,11 +167,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Chemical engineering"
       ],
-      "updated_at": "2026-09-17T10:43:38Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "025b3663e1cb4d90b512cbac835b1daa",
@@ -141,11 +186,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Industrial engineering. Management engineering"
       ],
-      "updated_at": "2026-09-17T10:42:10Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "02b62b764e404444b3e6955c17770c89",
@@ -155,12 +205,17 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "History (General) and history of Europe",
         "History of Asia"
       ],
-      "updated_at": "2026-09-17T10:44:19Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "0329ffa3cd5947879571902ac7808688",
@@ -170,11 +225,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Bibliography. Library science. Information resources"
       ],
-      "updated_at": "2026-10-18T14:12:26Z"
+      "updated_at": "2026-10-18"
     },
     {
       "id": "0378549ebef0499cb75ca2818a6227b6",
@@ -184,12 +244,17 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Aquaculture. Fisheries. Angling",
         "Biotechnology"
       ],
-      "updated_at": "2026-09-17T10:44:53Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "039112352da74218846ea102e66e908b",
@@ -199,11 +264,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "ID, EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Education (General)"
       ],
-      "updated_at": "2026-09-17T10:40:53Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "03b7530e49e042c6912dcf7f971ad8ee",
@@ -213,12 +283,17 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Education",
         "Education (General)"
       ],
-      "updated_at": "2026-09-17T10:51:02Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "03cb436d03024363b9bca9e439de4f0c",
@@ -228,12 +303,17 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Information technology",
         "Electronic computers. Computer science"
       ],
-      "updated_at": "2026-09-17T10:43:08Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "0464f479732646f48d07cfa04884e6a7",
@@ -243,11 +323,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Social Sciences"
       ],
-      "updated_at": "2026-09-17T10:44:15Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "04ce4fac1ca34a5298b67ca50ca65b93",
@@ -257,12 +342,17 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN, ID",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Technology",
         "Computer engineering. Computer hardware"
       ],
-      "updated_at": "2026-09-17T10:48:15Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "050498856bb44c28b2ccd10348f0e13e",
@@ -272,11 +362,16 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "ID, AR, EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Philosophy. Psychology. Religion"
       ],
-      "updated_at": "2026-09-17T10:39:29Z"
+      "updated_at": "2026-09-17"
     },
     {
       "id": "0504e577cf4042249e8105ce2c14c81e",
@@ -286,12 +381,1706 @@
       "scopus": null,
       "apc": "0",
       "bahasa": "EN",
+      "frekuensi": null,
       "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
       "scope": [
         "Animal culture",
         "Zoology"
       ],
-      "updated_at": "2026-11-03T04:55:53Z"
+      "updated_at": "2026-11-03"
+    },
+    {
+      "id": "0550473e123948e3bdf6ba6e253110eb",
+      "nama": "The South East Asian Journal of Management",
+      "penerbit": "Universitas Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Business"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0586e3257b6040d2b319d9081f29e9df",
+      "nama": "Jurnal Manajemen Stratejik dan Simulasi Bisnis",
+      "penerbit": "Magister Manajemen Fakultas Ekonomi Universitas Andalas",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Business"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0599ed873dd440e8a66779bca759a448",
+      "nama": "Insaniyat: Journal of Islam and Humanities",
+      "penerbit": "Faculty of Adab and Humanities UIN Syarif Hidayatullah Jakarta",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "AR, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Bibliography. Library science. Information resources",
+        "Islam",
+        "Social Sciences"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "05a6e9ee2421408689b85d173e5c92d8",
+      "nama": "Jurnal Ilmiah Wahana Akuntansi",
+      "penerbit": "Universitas Negeri Jakarta",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Accounting. Bookkeeping"
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "06186276450a441e818513f7736e95fc",
+      "nama": "Psychiatry Nursing Journal",
+      "penerbit": "Dep. Keperawatan Jiwa Gerontik dan Komunitas Fak. Keperawatan Univ. Airlangga",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Nursing"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "065babecb1cf415da126750d6484baa7",
+      "nama": "Informasi",
+      "penerbit": "Universitas Negeri Yogyakarta",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Communication. Mass media"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "06fdffc148644e748547dc02721e2fe7",
+      "nama": "ZAHRA",
+      "penerbit": "Gresik: Program Studi Pendidikan Guru Madrasah Ibtidaiyah STAI Al-Azhar Menganti",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Education"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0710eea25f63414cae3780245bb9cb8f",
+      "nama": "Maghza: Jurnal Ilmu Al Qur'an dan Tafsir",
+      "penerbit": "UIN Prof. K.H Saifuddin Zuhri",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Islam"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "071314ff32e1419fb4dcb3a989e0ea37",
+      "nama": "Proskuneo",
+      "penerbit": "Program Studi Teologi STT Transformasi Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "By religion",
+        "Religious ethics",
+        "Practical religion. The Christian life",
+        "Religion (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "072da02eec214a79994679720dc94da9",
+      "nama": "Malang Neurology Journal",
+      "penerbit": "University of Brawijaya",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Medicine",
+        "Neurosciences. Biological psychiatry. Neuropsychiatry"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "074d709f051d4842808ac83db532e683",
+      "nama": "INSIST (International Series on Integrated Science and Technology)",
+      "penerbit": "LPPM, Universitas Lampung",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Technology",
+        "Science"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0782cfa6c27447938eff67d0647377ba",
+      "nama": "Paradigma: Jurnal Kajian Budaya",
+      "penerbit": "Faculty of Humanities, Universitas Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Ethnology. Social and cultural anthropology",
+        "Philosophy. Psychology. Religion"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "078867a4d9c64442a412cfa96528aaea",
+      "nama": "Gadjah Mada International Journal of Business",
+      "penerbit": "Universitas Gadjah Mada",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Business"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "07ce5e11970549dfa240af9b64fdd094",
+      "nama": "E-Jurnal Matematika",
+      "penerbit": "Universitas Udayana",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Mathematics"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "07ce94f2668245f39f0904271e15835c",
+      "nama": "Iqtishadia",
+      "penerbit": "Sekolah Tinggi Agama Islam Negeri (STAIN) Kudus",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Islam",
+        "Finance"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "07e7e05d28c04156909860b4c362511e",
+      "nama": "Afkaruna",
+      "penerbit": "Lembaga Penelitian Universitas Islam Internasional Darullughah Wadda'wah",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Philosophy. Psychology. Religion"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "07f2b6c4b0b7459e956bba718bcf3976",
+      "nama": "JuTISI (Jurnal Teknik Informatika dan Sistem Informasi)",
+      "penerbit": "Universitas Kristen Maranatha",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Electronic computers. Computer science",
+        "Technology"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "07f8da7b0f2a47ca907f5c64677a3b0b",
+      "nama": "Equilibrium: Jurnal Ekonomi Syariah",
+      "penerbit": "STAIN Kudus",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN, AR",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Islam",
+        "Economics as a science"
+      ],
+      "updated_at": "2026-11-19"
+    },
+    {
+      "id": "07fa944c14084a68b3b862ac86264363",
+      "nama": "ASANKA",
+      "penerbit": "Ponorogo: Jurusan Tadris Ilmu Pengetahuan Sosial Fakultas Tarbiyah dan Ilmu Keguruan IAIN Ponorogo",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Religious ethics",
+        "Philosophy (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "08234b63f5d2446785bba5fb5329d893",
+      "nama": "Jurnal Manajemen dan Pelayanan Farmasi",
+      "penerbit": "Universitas Gadjah Mada",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Pharmacy and materia medica"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "082357740f9f49f792462a33abc191f5",
+      "nama": "International Journal of Agricultural Sciences",
+      "penerbit": "Graduate Program, Andalas University",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Agriculture"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "08628cd20bd8453c9d4c118b15e321e4",
+      "nama": "Jurnal Manajemen Dan Kewirausahaan",
+      "penerbit": "Universitas Merdeka Malang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Business"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "087ff529cd32460a8af66ecc81fa2b42",
+      "nama": "Journal of Curriculum Indonesia",
+      "penerbit": "Himpunan Pengembang Kurikulum Indonesia Wilayah Jawa Tengah",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Education"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "08857df105b64959b7aa91abaffff282",
+      "nama": "Batulis Civil Law Review",
+      "penerbit": "Universitas Pattimura, Fakultas Hukum",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Law"
+      ],
+      "updated_at": "2026-09-20"
+    },
+    {
+      "id": "0888efa7dcc74fd181c5a98a602c4a03",
+      "nama": "Al-Ahkam: Jurnal Ilmu Syari'ah dan Hukum",
+      "penerbit": "Universitas Islam Negeri Raden Mas Said Surakarta",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Islamic law"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "08ad89fdbd2541a6888a0240a35f9fb0",
+      "nama": "International Journal of Global Community",
+      "penerbit": "Riksawan Institute",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Social sciences (General)",
+        "History of scholarship and learning. The humanities"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "08eaf648989c427ca13b5d052e83d496",
+      "nama": "Jurnal Reviu Akuntansi dan Keuangan",
+      "penerbit": "Universitas Muhammadiyah Malang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Accounting. Bookkeeping",
+        "Finance"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "08f81e54ff464364a49ae3bf6f4de47d",
+      "nama": "Brawijaya Journal of Social Science",
+      "penerbit": "universitas brawijaya",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Social Sciences"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "08fd5a0f3eac4a42b223333cdcb10a12",
+      "nama": "Journal of Asian Rural Studies",
+      "penerbit": "Hasanuddin University",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Rural industries",
+        "Economic growth, development, planning",
+        "Human settlements. Communities"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "09445116c657453a8a0f49c768c57356",
+      "nama": "Jurnal Kajian Teknologi Pendidikan",
+      "penerbit": "Universitas Negeri Malang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Special aspects of education"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "094b8821f4f749c59cf8f0619315e290",
+      "nama": "Disclosure",
+      "penerbit": "Institut Agama Islam Negeri Curup",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Accounting. Bookkeeping",
+        "Finance"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "094cd37f32584699bfc4e321ecbbe1f3",
+      "nama": "Journal of Educational Management and Strategy",
+      "penerbit": "Yayasan Lembaga Studi Makwa (Makwa Foundation)",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Education"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "094d7e6c104640b7bdaf50e908064d68",
+      "nama": "JUTEI (Jurnal Terapan Teknologi Informasi)",
+      "penerbit": "Universitas Kristen Duta Wacana",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Information technology"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "096df1b7336b4ea2972ece21849aa002",
+      "nama": "Jurnal Teknologi Laboratorium",
+      "penerbit": "Poltekkes Kemenkes Yogyakarta",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Medicine (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "096f6db3fde34d32856fea05fd3f9d10",
+      "nama": "Journal of Electrical, Electronics and Informatics",
+      "penerbit": "Universitas Udayana",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Electrical engineering. Electronics. Nuclear engineering"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "099814543249479081763b083e27e7b0",
+      "nama": "Asian Management and Business Review",
+      "penerbit": "Universitas Islam Indonesia, Faculty of Business and Economics, Department of Management",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Business"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "09dcaef02b4d4d20a60fec5dd916114e",
+      "nama": "Jurnal Sumber Daya Air",
+      "penerbit": "Direktorat Bina Teknik Sumber Daya Air",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "River, lake, and water-supply engineering (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0a490e23146146b9b3e6d85aa430cf28",
+      "nama": "Eko-Regional",
+      "penerbit": "Universitas Jenderal Soedirman",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Economic growth, development, planning",
+        "Regional economics. Space in economics"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0acc25543bce4f0b8918f44350e090ca",
+      "nama": "Human Rights in the Global South",
+      "penerbit": "Serikat Pengajar HAM Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Law"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0b15f278567c4e84b6801a6399490361",
+      "nama": "Sriwijaya Journal of Environment",
+      "penerbit": "Sriwijaya University, Graduate Program",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Environmental sciences"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0b47111c3d8b4b1581bceffd29fb9a4c",
+      "nama": "Equilibrium",
+      "penerbit": "Universitas Sebelas Maret",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Chemical engineering"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0b4fd4c297bf40669ed6bde2f24d868d",
+      "nama": "Jurnal Sosiologi Agama",
+      "penerbit": "Universitas Islam Negeri Sunan Kalijaga Yogyakarta",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Social Sciences"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0b5e3e1ea3034750933e9267cc72ea7d",
+      "nama": "Journal of Islamic and Social Studies",
+      "penerbit": "Faculty of Ushuluddin and Da'wa IAIN Kediri",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Philosophy. Psychology. Religion"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0b94293ed76343c39bb3d666af08daf6",
+      "nama": "Jurnal Kajian Seni",
+      "penerbit": "Universitas Gadjah Mada",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Arts in general"
+      ],
+      "updated_at": "2026-11-03"
+    },
+    {
+      "id": "0bd409909e3946959abf192ae1641aa6",
+      "nama": "Tadbir: Jurnal Manajemen Pendidikan Islam",
+      "penerbit": "LP2M IAIN Sultan Amai Gorontalo",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Theory and practice of education"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0bd45bed06f949f596499a50cd3bf357",
+      "nama": "Jurnal Agro Veteriner",
+      "penerbit": "Universitas Airlangga",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Biology (General)",
+        "Veterinary medicine"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0c262b6a50cb425e87da451747c22f9d",
+      "nama": "Dharmasmrti",
+      "penerbit": "Pascasarjana Universitas Hindu Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Religions. Mythology. Rationalism",
+        "Religion (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0c4de39c798747079f09526d9eab116c",
+      "nama": "El-Fikr",
+      "penerbit": "Universitas Islam Negeri Raden Fatah Palembang, Fakultas Ushuluddin dan Pemikiran Islam",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "AR, EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Philosophy of religion. Psychology of religion. Religion in relation to other subjects"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0c56b823bab7489e9b56df7c98d925da",
+      "nama": "Tadbir: Jurnal Studi Manajemen Pendidikan",
+      "penerbit": "Institut Agama Islam Negeri (IAIN) Curup",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Theory and practice of education",
+        "Islam"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0c64252701f54ba48e3c287161b6c5bb",
+      "nama": "Journal of Pubnursing Sciences",
+      "penerbit": "Pubsains Nur Cendekia, Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Nursing"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0c8518376a32459b8b421686ab3b5886",
+      "nama": "J-PEK (Jurnal Pembelajaran Kimia)",
+      "penerbit": "Universitas Negeri Malang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Education",
+        "Chemistry"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0c8b06b3d7c748dc9147445975b17522",
+      "nama": "Klitika: Jurnal Ilmiah Pendidikan Bahasa dan Sastra Indonesia",
+      "penerbit": "Universitas Veteran Bangun Nusantara",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Language. Linguistic theory. Comparative grammar",
+        "Literature (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0c939c54d1fc4cda96ebd8bf913b6194",
+      "nama": "Indonesia Media Law Review",
+      "penerbit": "Universitas Negeri Semarang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Law"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0c96a921b3894580bb3d9d2bac3eaf4c",
+      "nama": "Engineering, MAthematics and Computer Science Journal (EMACS)",
+      "penerbit": "Bina Nusantara University",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Technology (General)",
+        "Science"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0cb061fea2044589b77bc9fe8e2ddf6b",
+      "nama": "Walisongo: Jurnal Penelitian Sosial Keagamaan",
+      "penerbit": "Walisongo State Islamic University",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Islam"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0cb9f9cc86a945d88f0821b407a93a45",
+      "nama": "Abdimas Altruis",
+      "penerbit": "Lembaga Penelitian dan Pengabdian kepada Masyarakat, Universitas Sanata Dharma",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Social sciences (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0d36a72135074b4c907413f148a4038d",
+      "nama": "Early Childhood Education Papers",
+      "penerbit": "Universitas Negeri Semarang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Theory and practice of education"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0d54a35175384e49902f7ab32d6d2bef",
+      "nama": "Hasanuddin Law Review",
+      "penerbit": "Hasanuddin University",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Law",
+        "Law in general. Comparative and uniform law. Jurisprudence"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0d968ff801184f5cad924779902d55fd",
+      "nama": "Jurnal Ilmu Keuangan dan Perbankan",
+      "penerbit": "Program Studi Keuangan dan Perbankan, Fakultas Ekonomi dan Bisnis, Universitas Komputer Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Finance"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0e13f2a7340f4d89871aef3e27765c3e",
+      "nama": "Journal of Marine and Coastal Science",
+      "penerbit": "Fakultas Perikanan dan Kelautan, Universitas Airlangga",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Naval Science"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0e16e28aa00449c9a918fe88d8f1c1a8",
+      "nama": "Journal of Environmental and Science Education",
+      "penerbit": "Universitas Negeri Semarang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Environmental sciences",
+        "Environmental technology. Sanitary engineering"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0e286758eee549528af4cb557f329f49",
+      "nama": "Jurnal Ilmu Kesehatan Indonesia",
+      "penerbit": "Fakultas Kedokteran Universitas Andalas",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Medicine (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0e8b3a71f70d4b3c80045de3f1c79a57",
+      "nama": "International Journal of Applied Sciences and Smart Technologies",
+      "penerbit": "Universitas Sanata Dharma",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Science",
+        "Engineering (General). Civil engineering (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0eb183630abc439586c54f15fbf38b1c",
+      "nama": "Acuity",
+      "penerbit": "Universitas Advent Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Language and Literature"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0ee205f7babc454c9ed0f32f138742c0",
+      "nama": "Jurnal Sains Psikologi",
+      "penerbit": "Universitas Negeri Malang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Psychology"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0f39798a7afa48ec877a162931d4627c",
+      "nama": "Berkala Ilmiah Pendidikan Fisika",
+      "penerbit": "Program Studi Pendidikan Fisika FKIP Universitas Lambung Mangkurat",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Education"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0f6c1527824542789e8c69021c6bcdee",
+      "nama": "Batuthah",
+      "penerbit": "Program Studi Sejarah Peradaban Islam Universitas Islam Internasional Darullughah Wadda'wah",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "History (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0f71b0a1bac0417f87fb088da0475de3",
+      "nama": "Velocity",
+      "penerbit": "Universitas Islam Negeri K.H. Abdurrahman Wahid Pekalongan",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Finance",
+        "Economics as a science"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "0f90ca3f2f01471abfb440b5412e0540",
+      "nama": "Artistic",
+      "penerbit": "ISI Press",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Arts in general",
+        "Dramatic representation. The theater"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "1046e204fdde47e295feaa8280a643f4",
+      "nama": "Jurnal Transformative",
+      "penerbit": "Universitas Brawijaya",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Political institutions and public administration (General)",
+        "Political science (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "115064c2b75f4b4a8c46c93d4cfa0a28",
+      "nama": "Administrative and Environmental Law Review",
+      "penerbit": "Faculty of Law Universitas Lampung",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Environmental law"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "11d75d1620f244d8b5927b3992580390",
+      "nama": "Jurnal Pendidikan dan Kebudayaan",
+      "penerbit": "Badan Kebijakan Pendidikan Dasar dan Menengah - Kemendikdasmen",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Education (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "122e946949ad4b878f6ec34b53bd2ef5",
+      "nama": "Inkuiri",
+      "penerbit": "Magister Pendidikan Sains Universitas Sebelas Maret",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Education (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "12cd1a8e09dc4311a0d364c469a2ec08",
+      "nama": "Brawijaya Law Journal",
+      "penerbit": "Brawijaya University",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Law in general. Comparative and uniform law. Jurisprudence"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "13118410b1f14e62a92a4a34f6bb51bf",
+      "nama": "Al-Arbah",
+      "penerbit": "Universitas Islam Negeri Walisongo Semarang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Finance"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "13853c4605fc4a36a026cedba43326a5",
+      "nama": "Jurnal Dialektika Informatika",
+      "penerbit": "Badan Penerbit Universitas Muria Kudus",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Information technology"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "13aebc1052d74eed951233bd6df384bf",
+      "nama": "JIRAE (International Journal of Industrial Research and Applied Engineering)",
+      "penerbit": "Petra Christian University",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Engineering (General). Civil engineering (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "13b8f3d9b32c4a998ed919f4acae06c7",
+      "nama": "International Journal of Research in Mathematics Education",
+      "penerbit": "Fakultas Tarbiyah dan Ilmu Keguruan UIN Prof. K.H. Saifuddin Zuhri Purwokerto",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Mathematics",
+        "Education (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "13c9f2d6f69c448e85ec262a63417194",
+      "nama": "Jentera: Jurnal Kajian Sastra",
+      "penerbit": "Badan Pengembangan dan Pembinaan Bahasa",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Language and Literature",
+        "Literature (General)"
+      ],
+      "updated_at": "2026-10-20"
+    },
+    {
+      "id": "13e7a033c1754d5ca36d45283e172cf0",
+      "nama": "Pustaka Karya: Jurnal Ilmiah Ilmu Perpustakaan dan Informasi",
+      "penerbit": "Department of Islamic Library and Information Science, State Islamic University Antasari Banjarmasin, Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Bibliography. Library science. Information resources"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "1435c98db7cf450da197021e593d01ee",
+      "nama": "Jurnal Sains & Teknologi Lingkungan",
+      "penerbit": "Universitas Islam Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Environmental technology. Sanitary engineering"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "144e7509934b496b98ff6030cc1eaa95",
+      "nama": "BioEdu: Berkala Ilmiah Pendidikan Biologi",
+      "penerbit": "Universitas Negeri Surabaya",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Education",
+        "Education (General)",
+        "Science",
+        "Biology (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "152aa07d9fc646ea94999c240d98e46e",
+      "nama": "Al-Ta'rib",
+      "penerbit": "Institut Agama Islam Negeri (IAIN) Palangka Raya",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "AR, EN, ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Language and Literature"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "15366b9e2f5f40b087d6ab6ada1988d3",
+      "nama": "Solo Journal of Anesthesi, Pain and Critical Care",
+      "penerbit": "Universitas Sebelas Maret",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Medicine (General)"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "155a9b87d7e942a4bdf7b632269cf95d",
+      "nama": "Journal of Technology and Informatics",
+      "penerbit": "Universitas Dinamika",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Technology"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "15e371fd77364d5bbe1f6a05371ddfe0",
+      "nama": "Lisanuna: Jurnal Ilmu Bahasa Arab dan Pembelajarannya",
+      "penerbit": "Ar-Raniry State Islamic University of Aceh, Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN, AR",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Theory and practice of education",
+        "Oriental languages and literatures"
+      ],
+      "updated_at": "2026-09-17"
+    },
+    {
+      "id": "15efcbebff3e4677947601282dc70674",
+      "nama": "Journal of Islamic Economics and Finance",
+      "penerbit": "Universitas Islam Negeri K.H. Abdurrahman Wahid Pekalongan",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "frekuensi": null,
+      "link": null,
+      "e_issn": null,
+      "p_issn": null,
+      "h5_index": null,
+      "citations": null,
+      "scope": [
+        "Commerce"
+      ],
+      "updated_at": "2026-10-20"
     }
   ]
 }
