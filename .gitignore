@@ -1,0 +1,5 @@
+node_modules/
+sync_enrich_scopus.py
+*.xlsx
+package.json
+package-lock.json
