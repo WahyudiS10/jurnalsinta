@@ -261,8 +261,8 @@
             log(`Berhasil mengambil ${sintaData.length} jurnal SINTA.`, 'success');
 
             
-            log('Mengambil data Scopus (semua yang terindeks)...');
-            const scopusData = await fetchAllCekJurnal('include_scopus=1');
+            log('Mengambil data Scopus (hanya yang terindeks Scopus)...');
+            const scopusData = (await fetchAllCekJurnal('include_scopus=1')).filter(j => j.scopus !== null && j.scopus !== undefined);
             log(`Berhasil mengambil ${scopusData.length} jurnal Scopus.`, 'success');
 
             
