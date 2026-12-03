@@ -262,7 +262,11 @@
         const frekuensiStr = (j.frekuensi || j.frekuensi_raw || '').toLowerCase();
         const isContinuous = count === 0 && (frekuensiStr.includes('continuous') || frekuensiStr.includes('kontinu'));
         const isUnknown = count === -1;
+        const isFastTrack = Number(j.fast_track) === 1;
 
+        if (isFastTrack) {
+            return '<span class="frek-badge frek-fast">Fast Track</span>';
+        }
         if (isContinuous) {
             return '<span class="frek-badge frek-continuous">Continuous</span>';
         }
@@ -336,6 +340,7 @@
                 <div class="info-item"><span class="label">Peringkat</span><span class="value">${getRankText(j)}</span></div>
                 <div class="info-item"><span class="label">APC</span><span class="value">${j.apc_value ? (Number(j.apc_value) === 0 ? 'Gratis' : 'Rp ' + Number(j.apc_value).toLocaleString('id-ID')) : '-'}</span></div>
                 <div class="info-item"><span class="label">Frekuensi</span><span class="value">${escapeHtml(j.frekuensi || '-')}</span></div>
+                <div class="info-item"><span class="label">Fast Track</span><span class="value">${Number(j.fast_track) === 1 ? '<span class="badge fast-track-badge">Ya</span>' : 'Tidak'}</span></div>
                 <div class="info-item"><span class="label">Bahasa</span><span class="value">${escapeHtml(j.bahasa || '-')}</span></div>
                 <div class="info-item"><span class="label">ISSN (E)</span><span class="value">${escapeHtml(j.e_issn || '-')}</span></div>
                 <div class="info-item"><span class="label">ISSN (P)</span><span class="value">${escapeHtml(j.p_issn || '-')}</span></div>
@@ -525,7 +530,7 @@
                         case 'tidak_diketahui':
                             return isUnknown;
                         case 'fast_track':
-                            return j.fast_track === true;
+                            return Number(j.fast_track) === 1;
                         default:
                             return true;
                     }

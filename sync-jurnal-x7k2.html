@@ -369,8 +369,12 @@
     function mapCekJurnal(r) {
         const bahasaRaw = String(r.bahasa || '').split(';').map(x => x.trim()).filter(Boolean);
         const bahasa = bahasaRaw.length ? bahasaRaw.map(x => x === 'id' ? 'Indonesia' : x === 'en' ? 'English' : x).join(', ') : 'Indonesia';
-        const frek = r.frekuensi && r.frekuensi !== 'n/a' ? r.frekuensi.split(';').filter(x => x.trim()).length + 'x setahun' : null;
-        
+        // frekuensi: "Maret; Juni; September; Desember" → "4x setahun"
+        let frek = null;
+        if (r.frekuensi && r.frekuensi !== 'n/a') {
+            const parts = r.frekuensi.split(';').filter(x => x.trim());
+            if (parts.length > 0) frek = parts.length + 'x setahun';
+        }
         
         const apcNum = Number(r.apc) || 0;
         const apcFormatted = apcNum === 0 ? 'Gratis' : `Rp ${apcNum.toLocaleString('id-ID')}`;
@@ -385,6 +389,7 @@
             apc_value: apcNum,
             bahasa: bahasa,
             frekuensi: frek,
+            fast_track: Number(r.fast_track) || 0,
             link: r.link,
             e_issn: r.e_issn,
             p_issn: r.p_issn,
