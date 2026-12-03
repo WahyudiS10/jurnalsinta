@@ -118,31 +118,6 @@
     // Konfigurasi Repo
     const REPO_OWNER = 'WahyudiS10';
     const REPO_NAME = 'jurnalsinta';
-    
-    const $ = (id) => document.getElementById(id);
-    const logBox = $('statusBox');
-
-    function log(msg, type = 'info') {
-        logBox.style.display = 'block';
-        const div = document.createElement('div');
-        div.className = `log-entry log-${type}`;
-        div.textContent = `> ${msg}`;
-        logBox.appendChild(div);
-        logBox.scrollTop = logBox.scrollHeight;
-    }
-
-    $('btnLogin').onclick = () => {
-        const pass = $('adminPass').value;
-        // Password sederhana (bisa diganti sesuai keinginan)
-        if (pass === 'adminjurnal123') {
-            $('loginSection').style.display = 'none';
-            $('adminSection').style.display = 'block';
-        } else {
-            alert('Kunci akses salah!');
-        }
-    };
-
-    $('btnLogout').onclick = () => location.reload();
 
     // ============================================================
     // KONFIGURASI PROXY
@@ -150,10 +125,10 @@
     // Cloudflare Worker (disarankan) - lebih cepat & stabil
     // Deploy: dashboard.cloudflare.com → Workers & Pages → Create
     // Paste isi worker.js, set custom domain: api.jurnal.kelasdata.my.id
-    const PROXY_URL = 'https://api.jurnal.kelasdata.my.id'; // Ganti sesuai domain worker Anda
+    const PROXY_URL = 'https://api.jurnal.kelasdata.my.id';
     // Fallback ke allorigins.win jika Worker belum di-deploy
     const FALLBACK_PROXY = 'https://api.allorigins.win/get?url=';
-    
+
     const $ = (id) => document.getElementById(id);
     const logBox = $('statusBox');
 
@@ -166,27 +141,47 @@
         logBox.scrollTop = logBox.scrollHeight;
     }
 
-    // Deteksi proxy mana yang aktif
-    let activeProxy = 'allorigins';
-    try {
-        const r = await fetch(`${PROXY_URL}/health`, { method: 'GET' });
-        if (r.ok) { activeProxy = 'cloudflare'; console.log('Cloudflare Worker aktif'); }
-    } catch(e) {
-        console.log('Worker tidak tersedia, pakai allorigins');
-    }
-
+    // ============================================================
+    // LOGIN / LOGOUT
+    // ============================================================
     $('btnLogin').onclick = () => {
         const pass = $('adminPass').value;
         if (pass === 'adminjurnal123') {
             $('loginSection').style.display = 'none';
             $('adminSection').style.display = 'block';
+            detectProxy();
         } else {
             alert('Kunci akses salah!');
         }
     };
 
+    // Enter key juga bisa login
+    $('adminPass').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') $('btnLogin').click();
+    });
+
     $('btnLogout').onclick = () => location.reload();
 
+    // ============================================================
+    // DETEKSI PROXY (async, dipanggil setelah login sukses)
+    // ============================================================
+    let activeProxy = 'allorigins';
+    let proxyDetected = false;
+
+    function detectProxy() {
+        if (proxyDetected) return;
+        proxyDetected = true;
+        fetch(`${PROXY_URL}/health`)
+            .then(r => { if (r.ok) activeProxy = 'cloudflare'; })
+            .catch(() => { activeProxy = 'allorigins'; })
+            .finally(() => {
+                log(`Proxy aktif: ${activeProxy === 'cloudflare' ? 'Cloudflare Worker' : 'AllOrigins'}`, 'info');
+            });
+    }
+
+    // ============================================================
+    // SYNC
+    // ============================================================
     $('btnSync').onclick = async () => {
         const token = $('ghToken').value;
         if (!token) return alert('GitHub Token wajib diisi!');
