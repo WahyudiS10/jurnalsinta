@@ -1,7 +1,4 @@
-/**
- * JurnalFinder — app.js
- * Logika dashboard interaktif
- */
+
 
 (function () {
     'use strict';
@@ -23,9 +20,7 @@
     const $ = (s) => document.querySelector(s);
     const $$ = (s) => document.querySelectorAll(s);
 
-    // ============================================================
-    // FALLBACK DATA (hardcoded, selalu ada) — didefinisikan SEBELUM init()
-    // ============================================================
+
     const FALLBACK_SINTA = [
         { id: 1, nama: 'Jurnal Ilmiah Pendidikan Matematika', penerbit: 'UNESA', sinta: 2, scopus_rank: null, apc: '0', bahasa: 'Indonesia', scope: ['Pendidikan', 'Matematika'], link: 'https://unesa.ac.id', updated_at: '2026-01-01' },
         { id: 2, nama: 'Jurnal Teknologi Informasi', penerbit: 'Universitas Indonesia', sinta: 1, scopus_rank: 'Q2', apc: '0', bahasa: 'English', scope: ['Informatika', 'Teknologi'], link: 'https://ui.ac.id', updated_at: '2026-01-01' },
@@ -44,13 +39,11 @@
         { id: 202, nama: 'Jurnal Pendidikan: Teori, Penelitian', penerbit: 'UM', sinta: null, scopus_rank: null, apc: '0', bahasa: 'ID, EN', scope: ['Education'], link: 'https://doaj.org', updated_at: '2026-01-01' }
     ];
 
-    // ============================================================
-    // INITIALIZATION
-    // ============================================================
+ 
     async function init() {
         showLoading(true);
         try {
-            // Load 3 Database sekaligus dengan cache-busting
+           
             const cacheBust = `?t=${Date.now()}`;
             const [sinta, scopus, doaj] = await Promise.all([
                 fetchData(`jurnal.json${cacheBust}`).catch(handleFetchError('SINTA')),
@@ -58,17 +51,17 @@
                 fetchData(`jurnal_doaj.json${cacheBust}`).catch(handleFetchError('DOAJ'))
             ]);
 
-            // Gunakan data dari fetch, atau fallback ke hardcoded jika semua gagal
+           
             state.tabs.sinta.data = (sinta && sinta.journals && sinta.journals.length) ? normalizeSinta(sinta.journals) : FALLBACK_SINTA;
             state.tabs.scopus.data = (scopus && scopus.journals && scopus.journals.length) ? normalizeScopus(scopus.journals) : FALLBACK_SCOPUS;
             state.tabs.doaj.data = (doaj && doaj.journals && doaj.journals.length) ? normalizeDoaj(doaj.journals) : FALLBACK_DOAJ;
 
-            // Hitung total database
+           
             const total = state.tabs.sinta.data.length + state.tabs.scopus.data.length + state.tabs.doaj.data.length;
             const totalEl = document.getElementById('totalJournals');
             if (totalEl) totalEl.textContent = total.toLocaleString('id-ID');
 
-            // Set Default Filtered
+           
             state.tabs.sinta.filtered = [...state.tabs.sinta.data];
             state.tabs.scopus.filtered = [...state.tabs.scopus.data];
             state.tabs.doaj.filtered = [...state.tabs.doaj.data];
@@ -110,9 +103,7 @@
             });
     }
 
-    // ============================================================
-    // DATA NORMALIZATION
-    // ============================================================
+   
     function normalizeSinta(journals) {
         return journals.map(j => ({
             ...j,
@@ -129,7 +120,7 @@
         return journals.map(j => ({
             ...j,
             sinta: j.sinta || null,
-            scopus: j.scopus_rank || 'Q?',  // FIX: gunakan scopus_rank
+            scopus: j.scopus_rank || 'Q?',  
             link: j.link || '#',
             bahasa: j.bahasa || 'English',
             scope: Array.isArray(j.scope) ? j.scope : [],
@@ -150,9 +141,7 @@
         }));
     }
 
-    // ============================================================
-    // RENDER LOGIC
-    // ============================================================
+    
     function render() {
         const container = $('#journalsGrid');
         if (!container) return;
@@ -160,12 +149,12 @@
         const activeTab = state.tabs[state.currentTab];
         const list = activeTab.filtered;
 
-        // Pagination Slice
+        
         const start = (state.page - 1) * state.perPage;
         const end = start + state.perPage;
         const items = list.slice(start, end);
 
-        // Update Info
+        
         const pageInfoEl = $('#pageInfo');
         if (pageInfoEl) {
             pageInfoEl.textContent = `Halaman ${state.page} dari ${Math.ceil(list.length / state.perPage) || 1}`;
@@ -188,10 +177,10 @@
 
         container.innerHTML = items.map(j => renderCard(j)).join('');
 
-        // Bind card clicks
+        
         $$('.journal-card').forEach(card => {
             card.onclick = (e) => {
-                if (e.target.closest('a')) return; // don't open modal if clicking link
+                if (e.target.closest('a')) return; 
                 openModal(card.dataset.id);
             };
         });
@@ -240,7 +229,7 @@
     }
 
     function getApcBadge(j) {
-        // Show APC badge: "FREE" or "Rp X"
+       
         if (j.apc_value === 0 || j.apc_value === '0' || !j.apc_value) {
             return '<span class="apc-badge apc-free">FREE APC</span>';
         }
@@ -263,9 +252,7 @@
         }
     }
 
-    // ============================================================
-    // MODAL
-    // ============================================================
+    
     function openModal(id) {
         const j = state.tabs[state.currentTab].data.find(x => String(x.id) === String(id));
         if (!j) return;
@@ -306,9 +293,7 @@
         }
     }
 
-    // ============================================================
-    // EVENT BINDINGS
-    // ============================================================
+   
     function bindEvents() {
         // Tab switching
         $$('.nav-item').forEach(btn => {
@@ -332,7 +317,7 @@
             };
         });
 
-        // Search real-time
+       
         const mainSearch = $('#mainSearch');
         if (mainSearch) {
             mainSearch.oninput = (e) => {
@@ -343,36 +328,36 @@
             };
         }
 
-        // Filter Rank Sinta
+      
         const filterSintaRank = $('#filterSintaRank');
         if (filterSintaRank) {
             filterSintaRank.onchange = () => { applyInternalFilters(); render(); };
         }
 
-        // Filter Rank Scopus
+       
         const filterScopusRank = $('#filterScopusRank');
         if (filterScopusRank) {
             filterScopusRank.onchange = () => { applyInternalFilters(); render(); };
         }
 
-        // Sort
+       
         const sortData = $('#sortData');
         if (sortData) {
             sortData.onchange = () => { applyInternalFilters(); render(); };
         }
 
-        // Pagination
+       
         const prevPage = $('#prevPage');
         const nextPage = $('#nextPage');
         if (prevPage) prevPage.onclick = () => { state.page--; render(); window.scrollTo(0, 0); };
         if (nextPage) nextPage.onclick = () => { state.page++; render(); window.scrollTo(0, 0); };
 
-        // Modal Close
+       
         const closeModal = $('.close-modal');
         if (closeModal) closeModal.onclick = () => $('#detailModal')?.classList.remove('active');
         window.onclick = (e) => { if (e.target === $('#detailModal')) $('#detailModal')?.classList.remove('active'); };
 
-        // Theme Toggle
+       
         const themeToggle = $('#themeToggle');
         if (themeToggle) {
             themeToggle.onclick = () => {
@@ -385,7 +370,7 @@
             };
         }
 
-        // Keyboard Shortcut "/" for search
+        
         window.addEventListener('keydown', (e) => {
             if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
                 e.preventDefault();
@@ -398,7 +383,7 @@
         const tab = state.tabs[state.currentTab];
         let list = [...tab.data];
 
-        // 1. Search Query
+       
         if (state.searchQuery) {
             list = list.filter(j =>
                 (j.nama || '').toLowerCase().includes(state.searchQuery) ||
@@ -407,7 +392,7 @@
             );
         }
 
-        // 2. Rank Filter
+       
         if (state.currentTab === 'sinta') {
             const r = $('#filterSintaRank')?.value;
             if (r) list = list.filter(j => j.sinta == r);
@@ -416,7 +401,7 @@
             if (r) list = list.filter(j => j.scopus == r);
         }
 
-        // 2b. APC Filter (per tab)
+        
         const apcFilterId = state.currentTab === 'sinta' ? 'filterApcSinta' : 
                             state.currentTab === 'scopus' ? 'filterApcScopus' : null;
         if (apcFilterId) {
@@ -428,7 +413,7 @@
             }
         }
 
-        // 3. Sorting
+       
         const sort = $('#sortData')?.value;
         if (sort === 'nama-asc') list.sort((a,b) => (a.nama || '').localeCompare(b.nama || ''));
         if (sort === 'rank-asc') {
