@@ -159,8 +159,11 @@
     // Cloudflare Worker (disarankan) - lebih cepat & stabil
     // Deploy: dashboard.cloudflare.com → Workers & Pages → Create
     // Paste isi worker.js, set custom domain: api.jurnal.kelasdata.my.id
-    const PROXY_URL = 'https://api.jurnal.kelasdata.my.id';
-    // Fallback ke allorigins.win jika Worker belum di-deploy
+    // Primary: Cloudflare Worker (workers.dev - direct access)
+    const PROXY_URL = 'https://jurnalfinder-proxy.wahyudisofyan8999.workers.dev';
+    // Fallback 1: Custom domain (jika workers.dev tidak bisa dijangkau)
+    const PROXY_URL_ALT = 'https://api.jurnal.kelasdata.my.id';
+    // Fallback 2: allorigins.win (jika Worker belum di-deploy)
     const FALLBACK_PROXY = 'https://api.allorigins.win/get?url=';
 
     const $ = (id) => document.getElementById(id);
@@ -201,16 +204,48 @@
     // ============================================================
     let activeProxy = 'allorigins';
     let proxyDetected = false;
+    let activeProxyUrl = PROXY_URL;
 
-    function detectProxy() {
+    async function detectProxy() {
         if (proxyDetected) return;
         proxyDetected = true;
-        fetch(`${PROXY_URL}/health`)
-            .then(r => { if (r.ok) activeProxy = 'cloudflare'; })
-            .catch(() => { activeProxy = 'allorigins'; })
-            .finally(() => {
-                log(`Proxy aktif: ${activeProxy === 'cloudflare' ? 'Cloudflare Worker' : 'AllOrigins'}`, 'info');
-            });
+        
+        // Try workers.dev first (direct access)
+        try {
+            const r = await fetch(`${PROXY_URL}/health`);
+            if (r.ok) {
+                const data = await r.json();
+                if (data.status === 'ok') {
+                    activeProxy = 'cloudflare';
+                    activeProxyUrl = PROXY_URL;
+                    log(`Proxy aktif: Cloudflare Worker (workers.dev)`, 'success');
+                    return;
+                }
+            }
+        } catch (e) {
+            console.warn('workers.dev failed:', e.message);
+        }
+        
+        // Try custom domain
+        try {
+            const r = await fetch(`${PROXY_URL_ALT}/health`);
+            if (r.ok) {
+                const data = await r.json();
+                if (data.status === 'ok') {
+                    activeProxy = 'cloudflare';
+                    activeProxyUrl = PROXY_URL_ALT;
+                    log(`Proxy aktif: Cloudflare Worker (custom domain)`, 'success');
+                    return;
+                }
+            }
+        } catch (e) {
+            console.warn('custom domain failed:', e.message);
+        }
+        
+        // Fallback to allorigins
+        activeProxy = 'allorigins';
+        activeProxyUrl = FALLBACK_PROXY;
+        log('Proxy aktif: AllOrigins (fallback)', 'warning');
     }
 
     // ============================================================
@@ -285,10 +320,10 @@
     async function fetchCekJurnalUrl(query, page) {
         const targetUrl = `https://cekjurnal.id/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
         
-        // 1. Try Cloudflare Worker
+        // 1. Try Cloudflare Worker (with activeProxyUrl)
         if (activeProxy === 'cloudflare') {
             try {
-                const cfUrl = `${PROXY_URL}/cekjurnal/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
+                const cfUrl = `${activeProxyUrl}/cekjurnal/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
                 const r = await fetch(cfUrl);
                 if (r.ok) {
                     const d = await r.json();
@@ -384,7 +419,7 @@
         while (page <= 5) {
             let url;
             if (activeProxy === 'cloudflare') {
-                url = `${PROXY_URL}/doaj/v4/search/journals/indonesia?pageSize=${pageSize}&page=${page}`;
+                url = `${activeProxyUrl}/doaj/v4/search/journals/indonesia?pageSize=${pageSize}&page=${page}`;
             } else {
                 url = `https://doaj.org/api/v4/search/journals/indonesia?pageSize=${pageSize}&page=${page}`;
             }

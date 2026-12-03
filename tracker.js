@@ -12,8 +12,8 @@
     // ============================================================
     const CONFIG = {
         // Cloudflare Worker endpoint for logging (receives request, adds CF headers, saves to GitHub)
-        logEndpoint: 'https://api.jurnal.kelasdata.my.id/log-visit',
-        // Fallback: direct to GitHub via Worker (if logEndpoint not ready)
+        logEndpoint: 'https://jurnalfinder-proxy.wahyudisofyan8999.workers.dev/log-visit',
+        // Fallback: custom domain (jika workers.dev tidak bisa dijangkau)
         fallbackEndpoint: 'https://api.jurnal.kelasdata.my.id/github-log',
         // Session ID untuk grouping
         sessionKey: 'jf_session_id',
