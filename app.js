@@ -212,9 +212,7 @@
                     ${(j.scope || []).slice(0, 3).map(s => `<span class="scope-tag">${escapeHtml(s)}</span>`).join('')}
                 </div>
                 <div class="card-footer">
-                    <div class="free-badge">
-                        <i class="fa-solid fa-circle-check"></i> FREE APC
-                    </div>
+                    ${getApcBadge(j)}
                     <a href="${escapeHtml(j.link)}" target="_blank" class="visit-btn" onclick="event.stopPropagation()">
                         Buka <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
@@ -239,6 +237,18 @@
         if (state.currentTab === 'sinta') return `Sinta ${j.sinta || '?'}`;
         if (state.currentTab === 'scopus') return j.scopus || 'Q?';
         return 'DOAJ';
+    }
+
+    function getApcBadge(j) {
+        // Show APC badge: "FREE" or "Rp X"
+        if (j.apc_value === 0 || j.apc_value === '0' || !j.apc_value) {
+            return '<span class="apc-badge apc-free">FREE APC</span>';
+        }
+        const amount = Number(j.apc_value);
+        if (amount > 0) {
+            return `<span class="apc-badge apc-paid">Rp ${amount.toLocaleString('id-ID')}</span>`;
+        }
+        return '';
     }
 
     function showEmptyState(message) {
@@ -270,7 +280,7 @@
             </div>
             <div class="detail-grid">
                 <div class="info-item"><span class="label">Peringkat</span><span class="value">${getRankText(j)}</span></div>
-                <div class="info-item"><span class="label">APC</span><span class="value">Rp 0 (Free)</span></div>
+                <div class="info-item"><span class="label">APC</span><span class="value">${j.apc_value ? (Number(j.apc_value) === 0 ? 'Gratis' : 'Rp ' + Number(j.apc_value).toLocaleString('id-ID')) : '-'}</span></div>
                 <div class="info-item"><span class="label">Bahasa</span><span class="value">${escapeHtml(j.bahasa || '-')}</span></div>
                 <div class="info-item"><span class="label">Data Update</span><span class="value">${j.updated_at ? j.updated_at.slice(0,10) : '-'}</span></div>
             </div>
@@ -404,6 +414,18 @@
         } else if (state.currentTab === 'scopus') {
             const r = $('#filterScopusRank')?.value;
             if (r) list = list.filter(j => j.scopus == r);
+        }
+
+        // 2b. APC Filter (per tab)
+        const apcFilterId = state.currentTab === 'sinta' ? 'filterApcSinta' : 
+                            state.currentTab === 'scopus' ? 'filterApcScopus' : null;
+        if (apcFilterId) {
+            const apcFilter = document.getElementById(apcFilterId)?.value;
+            if (apcFilter === 'free') {
+                list = list.filter(j => !j.apc_value || Number(j.apc_value) === 0);
+            } else if (apcFilter === 'paid') {
+                list = list.filter(j => j.apc_value && Number(j.apc_value) > 0);
+            }
         }
 
         // 3. Sorting

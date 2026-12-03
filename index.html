@@ -22,10 +22,10 @@
             
             <nav class="sidebar-nav">
                 <button class="nav-item active" data-tab="sinta">
-                    <i class="fa-solid fa-star"></i> <span>SINTA Free APC</span>
+                    <i class="fa-solid fa-star"></i> <span>Jurnal SINTA</span>
                 </button>
                 <button class="nav-item" data-tab="scopus">
-                    <i class="fa-solid fa-globe"></i> <span>Scopus</span>
+                    <i class="fa-solid fa-globe"></i> <span>Jurnal Scopus</span>
                 </button>
                 <button class="nav-item" data-tab="doaj">
                     <i class="fa-solid fa-book-open"></i> <span>DOAJ Indonesia</span>
@@ -55,7 +55,7 @@
                     <kbd>/</kbd>
                 </div>
                 <div class="header-actions">
-                    <div class="active-tab-indicator" id="activeTabName">SINTA Free APC</div>
+                    <div class="active-tab-indicator" id="activeTabName">Jurnal SINTA</div>
                 </div>
             </header>
 
@@ -71,6 +71,11 @@
                         <option value="5">Sinta 5</option>
                         <option value="6">Sinta 6</option>
                     </select>
+                    <select id="filterApcSinta">
+                        <option value="">Semua APC</option>
+                        <option value="free">Gratis (Rp 0)</option>
+                        <option value="paid">Berbayar</option>
+                    </select>
                 </div>
                 <div class="filter-group" id="scopusFilters" style="display:none">
                     <select id="filterScopusRank">
@@ -79,6 +84,11 @@
                         <option value="Q2">Q2</option>
                         <option value="Q3">Q3</option>
                         <option value="Q4">Q4</option>
+                    </select>
+                    <select id="filterApcScopus">
+                        <option value="">Semua APC</option>
+                        <option value="free">Gratis (Rp 0)</option>
+                        <option value="paid">Berbayar</option>
                     </select>
                 </div>
                 <div class="sort-group">

@@ -87,8 +87,8 @@
         <label for="adminPass">Access Key</label>
         <input type="password" id="adminPass" placeholder="••••••••" autocomplete="off">
         <p style="font-size: 0.7rem; color: #475569; margin-top: 0.4rem;">
-            
-            
+            Default: <code style="background:#0f172a;padding:1px 5px;border-radius:3px;">adminjurnal123</code>
+            (bisa diganti di source code)
         </p>
     </div>
     <button id="btnLogin">Login</button>
@@ -119,9 +119,14 @@
     const REPO_OWNER = 'WahyudiS10';
     const REPO_NAME = 'jurnalsinta';
 
-   
+    // ============================================================
+    // KONFIGURASI PROXY
+    // ============================================================
+    // Cloudflare Worker (disarankan) - lebih cepat & stabil
+    // Deploy: dashboard.cloudflare.com → Workers & Pages → Create
+    // Paste isi worker.js, set custom domain: api.jurnal.kelasdata.my.id
     const PROXY_URL = 'https://api.jurnal.kelasdata.my.id';
-   
+    // Fallback ke allorigins.win jika Worker belum di-deploy
     const FALLBACK_PROXY = 'https://api.allorigins.win/get?url=';
 
     const $ = (id) => document.getElementById(id);
@@ -136,10 +141,12 @@
         logBox.scrollTop = logBox.scrollHeight;
     }
 
-   
+    // ============================================================
+    // LOGIN / LOGOUT
+    // ============================================================
     $('btnLogin').onclick = () => {
         const pass = $('adminPass').value;
-        if (pass === '!@#tezzaigha1024%^&') {
+        if (pass === 'adminjurnal123') {
             $('loginSection').style.display = 'none';
             $('adminSection').style.display = 'block';
             detectProxy();
@@ -148,14 +155,16 @@
         }
     };
 
-   
+    // Enter key juga bisa login
     $('adminPass').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') $('btnLogin').click();
     });
 
     $('btnLogout').onclick = () => location.reload();
 
-   
+    // ============================================================
+    // DETEKSI PROXY (async, dipanggil setelah login sukses)
+    // ============================================================
     let activeProxy = 'allorigins';
     let proxyDetected = false;
 
@@ -170,7 +179,9 @@
             });
     }
 
-   
+    // ============================================================
+    // SYNC
+    // ============================================================
     $('btnSync').onclick = async () => {
         const token = $('ghToken').value;
         if (!token) return alert('GitHub Token wajib diisi!');
@@ -181,22 +192,22 @@
         log(`Proxy aktif: ${activeProxy === 'cloudflare' ? 'Cloudflare Worker' : 'AllOrigins'}`, 'info');
 
         try {
-          
-            log('Mengambil data SINTA Free APC...');
-            const sintaData = await fetchAllCekJurnal('apc=gratis');
+            // 1. Fetch SINTA (semua, termasuk berbayar)
+            log('Mengambil data SINTA (semua, termasuk berbayar)...');
+            const sintaData = await fetchAllCekJurnal('');
             log(`Berhasil mengambil ${sintaData.length} jurnal SINTA.`, 'success');
 
-           
-            log('Mengambil data Scopus...');
-            const scopusData = await fetchAllCekJurnal('include_scopus=1&scopus_lengkap=1');
+            // 2. Fetch Scopus (semua yang terindeks Scopus)
+            log('Mengambil data Scopus (semua yang terindeks)...');
+            const scopusData = await fetchAllCekJurnal('include_scopus=1');
             log(`Berhasil mengambil ${scopusData.length} jurnal Scopus.`, 'success');
 
-           
+            // 3. Fetch DOAJ
             log('Mengambil data DOAJ (Jurnal Indonesia No-APC)...');
             const doajData = await fetchDOAJ();
             log(`Berhasil mengambil ${doajData.length} jurnal dari DOAJ.`, 'success');
 
-           
+            // 4. Proses & Push ke GitHub
             log('Mengupdate file di GitHub...');
             
             await updateGithubFile(token, 'jurnal.json', {
@@ -228,18 +239,20 @@
         }
     };
 
-    
+    // ============================================================
+    // FETCH CECJURNAL VIA PROXY
+    // ============================================================
     async function fetchCekJurnalUrl(query, page) {
         const targetUrl = `https://cekjurnal.id/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
         
         if (activeProxy === 'cloudflare') {
-          
+            // Worker route: /cekjurnal/api/jurnal.php?
             const cfUrl = `${PROXY_URL}/cekjurnal/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
             const r = await fetch(cfUrl);
             if (!r.ok) throw new Error(`CF Worker HTTP ${r.status}`);
             return r.json();
         } else {
-           
+            // AllOrigins fallback
             const proxyUrl = FALLBACK_PROXY + encodeURIComponent(targetUrl);
             const r = await fetch(proxyUrl);
             if (!r.ok) throw new Error(`Proxy HTTP ${r.status}`);
@@ -258,7 +271,7 @@
             all = all.concat(d.data.map(mapCekJurnal));
             if (all.length >= d.total) break;
             page++;
-            await new Promise(r => setTimeout(r, 500)); 
+            await new Promise(r => setTimeout(r, 500)); // rate limit 500ms
         }
         return all;
     }
@@ -267,13 +280,19 @@
         const bahasaRaw = String(r.bahasa || '').split(';').map(x => x.trim()).filter(Boolean);
         const bahasa = bahasaRaw.length ? bahasaRaw.map(x => x === 'id' ? 'Indonesia' : x === 'en' ? 'English' : x).join(', ') : 'Indonesia';
         const frek = r.frekuensi && r.frekuensi !== 'n/a' ? r.frekuensi.split(';').filter(x => x.trim()).length + 'x setahun' : null;
+        
+        // Format APC: 0 = Gratis, >0 = format angka
+        const apcNum = Number(r.apc) || 0;
+        const apcFormatted = apcNum === 0 ? 'Gratis' : `Rp ${apcNum.toLocaleString('id-ID')}`;
+        
         return {
             id: r.id,
             nama: r.nama,
             penerbit: r.penerbit,
             sinta: r.sinta,
             scopus: r.scopus_rank,
-            apc: r.apc !== undefined && r.apc !== null ? String(r.apc) : 'n/a',
+            apc: apcFormatted,
+            apc_value: apcNum, // untuk filter di app.js
             bahasa: bahasa,
             frekuensi: frek,
             link: r.link,
@@ -286,7 +305,9 @@
         };
     }
 
-  
+    // ============================================================
+    // FETCH DOAJ (v4)
+    // ============================================================
     async function fetchDOAJ() {
         let all = [];
         let page = 1;
@@ -331,7 +352,9 @@
         return all;
     }
 
-   
+    // ============================================================
+    // PUSH KE GITHUB
+    // ============================================================
     async function updateGithubFile(token, path, content) {
         const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
         let sha = null;
