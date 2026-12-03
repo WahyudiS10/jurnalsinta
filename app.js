@@ -108,11 +108,11 @@
         return journals.map(j => ({
             ...j,
             sinta: Number(j.sinta) || 0,
-            scopus: j.scopus_rank || null,
+            scopus: j.scopus_rank || j.scopus || null,
             link: j.link || '#',
             bahasa: j.bahasa || 'Indonesia',
             scope: Array.isArray(j.scope) ? j.scope : [],
-            fast_track: !!j.fast_track,
+            fast_track: Number(j.fast_track) === 1,
             updated_at: j.updated_at || ''
         }));
     }
@@ -121,11 +121,11 @@
         return journals.map(j => ({
             ...j,
             sinta: j.sinta || null,
-            scopus: j.scopus_rank || 'Q?',  
+            scopus: j.scopus_rank || j.scopus || 'Q?',  
             link: j.link || '#',
             bahasa: j.bahasa || 'English',
             scope: Array.isArray(j.scope) ? j.scope : [],
-            fast_track: !!j.fast_track,
+            fast_track: Number(j.fast_track) === 1,
             updated_at: j.updated_at || ''
         }));
     }
@@ -289,13 +289,26 @@
 
     function getBadgeClass(j) {
         if (state.currentTab === 'sinta') return `sinta-${j.sinta || 0}`;
-        if (state.currentTab === 'scopus') return (j.scopus || '').toLowerCase().replace(' ', '');
+        if (state.currentTab === 'scopus') {
+            const q = (j.scopus || '').toLowerCase().replace(' ', '');
+            return q && q !== 'q?' ? q : 'q?';
+        }
         return 'doaj';
     }
 
     function getRankText(j) {
-        if (state.currentTab === 'sinta') return `Sinta ${j.sinta || '?'}`;
-        if (state.currentTab === 'scopus') return j.scopus || 'Q?';
+        if (state.currentTab === 'sinta') {
+            const parts = [];
+            if (j.sinta) parts.push(`Sinta ${j.sinta}`);
+            if (j.scopus && j.scopus !== 'Q?') parts.push(`Scopus ${j.scopus}`);
+            return parts.length ? parts.join(' • ') : 'Sinta ?';
+        }
+        if (state.currentTab === 'scopus') {
+            const parts = [];
+            if (j.sinta) parts.push(`Sinta ${j.sinta}`);
+            if (j.scopus && j.scopus !== 'Q?') parts.push(`Scopus ${j.scopus}`);
+            return parts.length ? parts.join(' • ') : 'Q?';
+        }
         return 'DOAJ';
     }
 
