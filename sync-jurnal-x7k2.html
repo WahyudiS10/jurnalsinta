@@ -264,6 +264,32 @@
             log('Mengambil data Scopus (hanya yang terindeks Scopus)...');
             const scopusData = (await fetchAllCekJurnal('include_scopus=1')).filter(j => j.scopus !== null && j.scopus !== undefined);
             log(`Berhasil mengambil ${scopusData.length} jurnal Scopus.`, 'success');
+            
+            log('Memuat data pengayaan (SCImago, Scopus xlsx, dhimmel)...');
+            const enrichedFile = await fetch('https://raw.githubusercontent.com/WahyudiS10/jurnalsinta/main/jurnal_scopus.json');
+            const enrichedData = await enrichedFile.json();
+            const oldJournals = (enrichedData.journals || []);
+            const oldByIssn = {};
+            oldJournals.forEach(j => {
+                const e = j.e_issn || '';
+                const p = j.p_issn || '';
+                if (e) oldByIssn[e.replace(/-/g, '')] = j;
+                if (p) oldByIssn[p.replace(/-/g, '')] = j;
+            });
+            const sjaFields = ['sja_quartile','sja_sjr','sja_h_index','sja_citations','sja_year','sja_scopus_id','sja_active','sja_open_access_dhimmel','sja_publisher_dhimmel','sja_citescore','sja_sjr_dhimmel','sja_snip','sja_sourcerecord_id','sja_publisher','sja_oa_status','sja_languages','sja_asjc_codes','sja_coverage','sja_active_xlsx','sja_source_type_xlsx','sja_source_type'];
+            let enrichedCount = 0;
+            scopusData.forEach(j => {
+                const e = j.e_issn ? j.e_issn.replace(/-/g, '') : '';
+                const p = j.p_issn ? j.p_issn.replace(/-/g, '') : '';
+                const old = oldByIssn[e] || oldByIssn[p];
+                if (old) {
+                    sjaFields.forEach(f => { if (old[f] !== undefined && old[f] !== null) j[f] = old[f]; });
+                    // If old has scopus quartile and new doesn't, keep it
+                    if (old.scopus && !j.scopus) j.scopus = old.scopus;
+                    enrichedCount++;
+                }
+            });
+            log(`Pengayaan berhasil: ${enrichedCount}/${scopusData.length} jurnal memiliki data SCImago/Scopus.`, 'success');
 
             
             log('Mengambil data DOAJ (Jurnal Indonesia No-APC)...');
@@ -280,7 +306,12 @@
             log('File jurnal.json berhasil diupdate.', 'success');
 
             await updateGithubFile(token, 'jurnal_scopus.json', {
-                meta: { last_sync: new Date().toISOString(), total: scopusData.length, source: 'CekJurnal' },
+                meta: { 
+                    last_sync: new Date().toISOString(), 
+                    total: scopusData.length, 
+                    source: 'CekJurnal + SCImago + dhimmel/scopus + Scopus Oct 2026',
+                    enrichment: { preserved_from_previous_sync: enrichedCount }
+                },
                 journals: scopusData
             });
             log('File jurnal_scopus.json berhasil diupdate.', 'success');
