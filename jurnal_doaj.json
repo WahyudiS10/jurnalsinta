@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "last_sync": "2026-12-03T09:58:28.736Z",
+    "total": 20,
+    "source": "doaj.org"
+  },
+  "journals": [
+    {
+      "id": "00087d1be705481c92efc11a6dc42b80",
+      "nama": "Computational and Experimental Research in Materials and Renewable Energy",
+      "penerbit": "Physics Department, Faculty of Mathematics and Natural Sciences University of Jember",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "link": null,
+      "scope": [
+        "Renewable energy sources"
+      ],
+      "updated_at": "2026-10-06T03:22:27Z"
+    },
+    {
+      "id": "000e412540f3439ea5c661e38986710a",
+      "nama": "Jurnal Pendidikan: Teori, Penelitian, dan Pengembangan",
+      "penerbit": "Pascasarjana Universitas Negeri Malang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "link": null,
+      "scope": [
+        "Education",
+        "Education (General)"
+      ],
+      "updated_at": "2026-09-17T10:42:28Z"
+    },
+    {
+      "id": "0043218855474097973a8dd5f19997b5",
+      "nama": "Clinical and Research Journal in Internal Medicine",
+      "penerbit": "Universitas Brawijaya",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "link": null,
+      "scope": [
+        "Medicine (General)"
+      ],
+      "updated_at": "2026-09-17T10:46:25Z"
+    },
+    {
+      "id": "016e0de8b4744ee1a7104cf054261f16",
+      "nama": "Al Mu'azarah",
+      "penerbit": "Lembaga Penelitian Universitas Islam Internasional Darullughah Wadda'wah",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "General Works"
+      ],
+      "updated_at": "2026-09-17T10:41:27Z"
+    },
+    {
+      "id": "01bc04a4cb014f99972ae0411970cb19",
+      "nama": "Journal of Internet and Software Engineering",
+      "penerbit": "Sekolah Vokasi Universitas Gadjah Mada",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "Computer engineering. Computer hardware",
+        "Electric apparatus and materials. Electric circuits. Electric networks"
+      ],
+      "updated_at": "2026-09-17T10:39:37Z"
+    },
+    {
+      "id": "01d0883ca40a423282086f304b80e361",
+      "nama": "Predica Verbum",
+      "penerbit": "Research Institutions and Community Development Services (LPPM-STTII Yogyakarta)",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "The Bible"
+      ],
+      "updated_at": "2026-09-17T10:54:51Z"
+    },
+    {
+      "id": "020707d5885b4edab59a25af1cedc1dd",
+      "nama": "Jurnal Kepariwisataan",
+      "penerbit": "Politeknik Pariwisata NHI Bandung",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "Recreation. Leisure"
+      ],
+      "updated_at": "2026-09-17T10:46:53Z"
+    },
+    {
+      "id": "0210cb52e0ab48aa9f3350cd0e6ae033",
+      "nama": "Jurnal Teknologi dan Rekayasa Sumber Daya Air",
+      "penerbit": "Universitas Brawijaya",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "Water supply for domestic and industrial purposes"
+      ],
+      "updated_at": "2026-09-17T10:52:40Z"
+    },
+    {
+      "id": "0248b87e793745fb88d1baf03f4f27d7",
+      "nama": "Journal of Chemical Engineering Research Progress",
+      "penerbit": "Universitas Diponegoro",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "link": null,
+      "scope": [
+        "Chemical engineering"
+      ],
+      "updated_at": "2026-09-17T10:43:38Z"
+    },
+    {
+      "id": "025b3663e1cb4d90b512cbac835b1daa",
+      "nama": "Jurnal Teknik Industri: Jurnal Hasil Penelitian dan Karya Ilmiah dalam Bidang Teknik Industri",
+      "penerbit": "Universitas Islam Negeri Sultan Syarif Kasim",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "link": null,
+      "scope": [
+        "Industrial engineering. Management engineering"
+      ],
+      "updated_at": "2026-09-17T10:42:10Z"
+    },
+    {
+      "id": "02b62b764e404444b3e6955c17770c89",
+      "nama": "Jurnal Sejarah Citra Lekha",
+      "penerbit": "Universitas Diponegoro",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "History (General) and history of Europe",
+        "History of Asia"
+      ],
+      "updated_at": "2026-09-17T10:44:19Z"
+    },
+    {
+      "id": "0329ffa3cd5947879571902ac7808688",
+      "nama": "Daluang",
+      "penerbit": "Universitas Islam Negeri Walisongo, Unit Pelaksana Teknis Perpustakaan",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "Bibliography. Library science. Information resources"
+      ],
+      "updated_at": "2026-10-18T14:12:26Z"
+    },
+    {
+      "id": "0378549ebef0499cb75ca2818a6227b6",
+      "nama": "Jurnal Pascapanen dan Bioteknologi Kelautan dan Perikanan",
+      "penerbit": "Balai Besar Riset Pengolahan Produk dan Bioteknologi Kelautan dan Perikanan",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID",
+      "link": null,
+      "scope": [
+        "Aquaculture. Fisheries. Angling",
+        "Biotechnology"
+      ],
+      "updated_at": "2026-09-17T10:44:53Z"
+    },
+    {
+      "id": "039112352da74218846ea102e66e908b",
+      "nama": "Adabuna",
+      "penerbit": "Program Studi Doktor Pendidikan Agama Islam Universitas Islam Internasional Darullughah Wadda'wah",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, EN",
+      "link": null,
+      "scope": [
+        "Education (General)"
+      ],
+      "updated_at": "2026-09-17T10:40:53Z"
+    },
+    {
+      "id": "03b7530e49e042c6912dcf7f971ad8ee",
+      "nama": "Jurnal Ilmiah Didaktika: Media Ilmiah Pendidikan dan Pengajaran",
+      "penerbit": "Universitas Islam Negeri Ar-Raniry",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "Education",
+        "Education (General)"
+      ],
+      "updated_at": "2026-09-17T10:51:02Z"
+    },
+    {
+      "id": "03cb436d03024363b9bca9e439de4f0c",
+      "nama": "Buana Information Technology and Computer Sciences",
+      "penerbit": "Universitas Buana Perjuangan Karawang",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "link": null,
+      "scope": [
+        "Information technology",
+        "Electronic computers. Computer science"
+      ],
+      "updated_at": "2026-09-17T10:43:08Z"
+    },
+    {
+      "id": "0464f479732646f48d07cfa04884e6a7",
+      "nama": "International Journal of Qualitative Research",
+      "penerbit": "CV. Literasi Indonesia",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "link": null,
+      "scope": [
+        "Social Sciences"
+      ],
+      "updated_at": "2026-09-17T10:44:15Z"
+    },
+    {
+      "id": "04ce4fac1ca34a5298b67ca50ca65b93",
+      "nama": "Inform: Jurnal Ilmiah Bidang Teknologi Informasi dan Komunikasi",
+      "penerbit": "Universitas Dr Soetomo",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN, ID",
+      "link": null,
+      "scope": [
+        "Technology",
+        "Computer engineering. Computer hardware"
+      ],
+      "updated_at": "2026-09-17T10:48:15Z"
+    },
+    {
+      "id": "050498856bb44c28b2ccd10348f0e13e",
+      "nama": "Canonia Religia",
+      "penerbit": "Institut Agama Islam Negeri Kediri",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "ID, AR, EN",
+      "link": null,
+      "scope": [
+        "Philosophy. Psychology. Religion"
+      ],
+      "updated_at": "2026-09-17T10:39:29Z"
+    },
+    {
+      "id": "0504e577cf4042249e8105ce2c14c81e",
+      "nama": "Aceh Journal of Animal Science",
+      "penerbit": "Faculty of Marine and Fisheries Universitas Syiah Kuala",
+      "sinta": null,
+      "scopus": null,
+      "apc": "0",
+      "bahasa": "EN",
+      "link": null,
+      "scope": [
+        "Animal culture",
+        "Zoology"
+      ],
+      "updated_at": "2026-11-03T04:55:53Z"
+    }
+  ]
+}
