@@ -11,7 +11,7 @@
 <body data-theme="dark">
     
     <div class="dashboard">
-        <!-- Sidebar -->
+        
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="logo">
@@ -45,9 +45,9 @@
             </div>
         </aside>
 
-        <!-- Main Content -->
+       
         <main class="content">
-            <!-- Header / Search -->
+           
             <header class="content-header">
                 <div class="search-container">
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -59,7 +59,7 @@
                 </div>
             </header>
 
-            <!-- Filters Bar -->
+           
             <section class="filter-bar">
                 <div class="filter-group" id="sintaFilters">
                     <select id="filterSintaRank">
@@ -101,7 +101,7 @@
                 </div>
             </section>
 
-            <!-- Grid Content -->
+            
             <div id="journalsGrid" class="journals-grid">
                 <!-- Skeleton Loading -->
                 <div class="skeleton-card"></div>
@@ -109,7 +109,7 @@
                 <div class="skeleton-card"></div>
             </div>
 
-            <!-- Pagination -->
+          
             <div class="pagination">
                 <button id="prevPage" disabled><i class="fa-solid fa-chevron-left"></i></button>
                 <span id="pageInfo">Halaman 1 dari 1</span>
@@ -118,7 +118,7 @@
         </main>
     </div>
 
-    <!-- Footer -->
+  
     <footer class="footer" role="contentinfo">
         <div class="container footer-grid">
             <div class="footer-brand">
@@ -157,7 +157,7 @@
         </div>
     </footer>
 
-    <!-- Modal Detail -->
+   
     <div id="detailModal" class="modal">
         <div class="modal-content">
             <button class="close-modal">&times;</button>
@@ -166,7 +166,7 @@
     </div>
 
     <script>
-        // Load obfuscated version jika ada, fallback ke plain
+      
         const script = document.createElement('script');
         script.src = 'app.obfuscated.js';
         script.onerror = () => {
