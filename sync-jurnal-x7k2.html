@@ -226,6 +226,12 @@
         log(`Proxy aktif: ${activeProxy === 'cloudflare' ? 'Cloudflare Worker' : 'AllOrigins'}`, 'info');
 
         try {
+            // Test proxy connectivity first
+            log('Mengecek koneksi proxy...');
+            const testProxy = await fetchCekJurnalUrl('', 1);
+            if (!testProxy || !testProxy.data) throw new Error('Proxy tidak merespons data valid');
+            log(`Proxy aktif: ${activeProxy === 'cloudflare' ? 'Cloudflare Worker' : 'AllOrigins'} - OK`, 'success');
+            
             // 1. Fetch SINTA (semua, termasuk berbayar)
             log('Mengambil data SINTA (semua, termasuk berbayar)...');
             const sintaData = await fetchAllCekJurnal('');
@@ -279,20 +285,49 @@
     async function fetchCekJurnalUrl(query, page) {
         const targetUrl = `https://cekjurnal.id/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
         
+        // 1. Try Cloudflare Worker
         if (activeProxy === 'cloudflare') {
-            // Worker route: /cekjurnal/api/jurnal.php?
-            const cfUrl = `${PROXY_URL}/cekjurnal/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
-            const r = await fetch(cfUrl);
-            if (!r.ok) throw new Error(`CF Worker HTTP ${r.status}`);
-            return r.json();
-        } else {
-            // AllOrigins fallback
+            try {
+                const cfUrl = `${PROXY_URL}/cekjurnal/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
+                const r = await fetch(cfUrl);
+                if (r.ok) {
+                    const d = await r.json();
+                    if (d.success && d.data) return d;
+                }
+            } catch (e) {
+                console.warn('CF Worker failed, trying fallback:', e.message);
+            }
+        }
+        
+        // 2. Try AllOrigins
+        try {
             const proxyUrl = FALLBACK_PROXY + encodeURIComponent(targetUrl);
             const r = await fetch(proxyUrl);
-            if (!r.ok) throw new Error(`Proxy HTTP ${r.status}`);
-            const proxyData = await r.json();
-            return JSON.parse(proxyData.contents);
+            if (r.ok) {
+                const proxyData = await r.json();
+                if (proxyData.contents) {
+                    const parsed = JSON.parse(proxyData.contents);
+                    if (parsed.success && parsed.data) return parsed;
+                }
+            }
+        } catch (e) {
+            console.warn('AllOrigins failed:', e.message);
         }
+        
+        // 3. Last resort: Direct fetch (may fail due to CORS, but worth trying)
+        try {
+            const r = await fetch(targetUrl, {
+                headers: { 'Accept': 'application/json' }
+            });
+            if (r.ok) {
+                const d = await r.json();
+                if (d.success && d.data) return d;
+            }
+        } catch (e) {
+            console.warn('Direct fetch failed:', e.message);
+        }
+        
+        throw new Error('Semua proxy gagal: CF Worker, AllOrigins, dan direct fetch. Cek konfigurasi Worker di Cloudflare dashboard.');
     }
 
     async function fetchAllCekJurnal(query) {
