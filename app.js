@@ -24,70 +24,7 @@
     const $$ = (s) => document.querySelectorAll(s);
 
     // ============================================================
-    // INITIALIZATION
-    // ============================================================
-    async function init() {
-        showLoading(true);
-        try {
-            // Load 3 Database sekaligus dengan cache-busting
-            const cacheBust = `?t=${Date.now()}`;
-            const [sinta, scopus, doaj] = await Promise.all([
-                fetchData(`jurnal.json${cacheBust}`).catch(handleFetchError('SINTA')),
-                fetchData(`jurnal_scopus.json${cacheBust}`).catch(handleFetchError('Scopus')),
-                fetchData(`jurnal_doaj.json${cacheBust}`).catch(handleFetchError('DOAJ'))
-            ]);
-
-            // Gunakan data dari fetch, atau fallback ke hardcoded jika semua gagal
-            state.tabs.sinta.data = sinta?.journals?.length ? normalizeSinta(sinta.journals) : FALLBACK_SINTA;
-            state.tabs.scopus.data = scopus?.journals?.length ? normalizeScopus(scopus.journals) : FALLBACK_SCOPUS;
-            state.tabs.doaj.data = doaj?.journals?.length ? normalizeDoaj(doaj.journals) : FALLBACK_DOAJ;
-
-            // Hitung total database
-            const total = state.tabs.sinta.data.length + state.tabs.scopus.data.length + state.tabs.doaj.data.length;
-            $('#totalJournals')?.textContent = total.toLocaleString('id-ID');
-
-            // Set Default Filtered
-            state.tabs.sinta.filtered = [...state.tabs.sinta.data];
-            state.tabs.scopus.filtered = [...state.tabs.scopus.data];
-            state.tabs.doaj.filtered = [...state.tabs.doaj.data];
-
-            bindEvents();
-            render();
-        } catch (err) {
-            console.error('Init Error:', err);
-            // Fallback ke hardcoded data
-            state.tabs.sinta.data = FALLBACK_SINTA;
-            state.tabs.scopus.data = FALLBACK_SCOPUS;
-            state.tabs.doaj.data = FALLBACK_DOAJ;
-            state.tabs.sinta.filtered = [...state.tabs.sinta.data];
-            state.tabs.scopus.filtered = [...state.tabs.scopus.data];
-            state.tabs.doaj.filtered = [...state.tabs.doaj.data];
-            $('#totalJournals')?.textContent = (state.tabs.sinta.data.length + state.tabs.scopus.data.length + state.tabs.doaj.data.length).toLocaleString('id-ID');
-            bindEvents();
-            render();
-        } finally {
-            showLoading(false);
-        }
-    }
-
-    function handleFetchError(source) {
-        return (err) => {
-            console.error(`Fetch ${source} error:`, err);
-            return { journals: [] };
-        };
-    }
-
-    async function fetchData(url) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
-        const r = await fetch(url, { signal: controller.signal });
-        clearTimeout(timeoutId);
-        if (!r.ok) throw new Error(`HTTP Error ${r.status}`);
-        return r.json();
-    }
-
-    // ============================================================
-    // FALLBACK DATA (hardcoded, selalu ada)
+    // FALLBACK DATA (hardcoded, selalu ada) — didefinisikan SEBELUM init()
     // ============================================================
     const FALLBACK_SINTA = [
         { id: 1, nama: 'Jurnal Ilmiah Pendidikan Matematika', penerbit: 'UNESA', sinta: 2, scopus_rank: null, apc: '0', bahasa: 'Indonesia', scope: ['Pendidikan', 'Matematika'], link: 'https://unesa.ac.id', updated_at: '2026-01-01' },
@@ -106,6 +43,72 @@
         { id: 201, nama: 'Computational and Experimental Research in Materials', penerbit: 'UNJ', sinta: null, scopus_rank: null, apc: '0', bahasa: 'EN', scope: ['Renewable energy'], link: 'https://doaj.org', updated_at: '2026-01-01' },
         { id: 202, nama: 'Jurnal Pendidikan: Teori, Penelitian', penerbit: 'UM', sinta: null, scopus_rank: null, apc: '0', bahasa: 'ID, EN', scope: ['Education'], link: 'https://doaj.org', updated_at: '2026-01-01' }
     ];
+
+    // ============================================================
+    // INITIALIZATION
+    // ============================================================
+    async function init() {
+        showLoading(true);
+        try {
+            // Load 3 Database sekaligus dengan cache-busting
+            const cacheBust = `?t=${Date.now()}`;
+            const [sinta, scopus, doaj] = await Promise.all([
+                fetchData(`jurnal.json${cacheBust}`).catch(handleFetchError('SINTA')),
+                fetchData(`jurnal_scopus.json${cacheBust}`).catch(handleFetchError('Scopus')),
+                fetchData(`jurnal_doaj.json${cacheBust}`).catch(handleFetchError('DOAJ'))
+            ]);
+
+            // Gunakan data dari fetch, atau fallback ke hardcoded jika semua gagal
+            state.tabs.sinta.data = (sinta && sinta.journals && sinta.journals.length) ? normalizeSinta(sinta.journals) : FALLBACK_SINTA;
+            state.tabs.scopus.data = (scopus && scopus.journals && scopus.journals.length) ? normalizeScopus(scopus.journals) : FALLBACK_SCOPUS;
+            state.tabs.doaj.data = (doaj && doaj.journals && doaj.journals.length) ? normalizeDoaj(doaj.journals) : FALLBACK_DOAJ;
+
+            // Hitung total database
+            const total = state.tabs.sinta.data.length + state.tabs.scopus.data.length + state.tabs.doaj.data.length;
+            const totalEl = document.getElementById('totalJournals');
+            if (totalEl) totalEl.textContent = total.toLocaleString('id-ID');
+
+            // Set Default Filtered
+            state.tabs.sinta.filtered = [...state.tabs.sinta.data];
+            state.tabs.scopus.filtered = [...state.tabs.scopus.data];
+            state.tabs.doaj.filtered = [...state.tabs.doaj.data];
+
+            bindEvents();
+            render();
+        } catch (err) {
+            console.error('Init Error:', err);
+            state.tabs.sinta.data = FALLBACK_SINTA;
+            state.tabs.scopus.data = FALLBACK_SCOPUS;
+            state.tabs.doaj.data = FALLBACK_DOAJ;
+            state.tabs.sinta.filtered = [...state.tabs.sinta.data];
+            state.tabs.scopus.filtered = [...state.tabs.scopus.data];
+            state.tabs.doaj.filtered = [...state.tabs.doaj.data];
+            const totalEl = document.getElementById('totalJournals');
+            if (totalEl) totalEl.textContent = (state.tabs.sinta.data.length + state.tabs.scopus.data.length + state.tabs.doaj.data.length).toLocaleString('id-ID');
+            bindEvents();
+            render();
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    function handleFetchError(source) {
+        return function (err) {
+            console.error('Fetch ' + source + ' error:', err);
+            return { journals: [] };
+        };
+    }
+
+    function fetchData(url) {
+        var controller = new AbortController();
+        var timeoutId = setTimeout(function () { controller.abort(); }, 10000);
+        return fetch(url, { signal: controller.signal })
+            .then(function (r) {
+                clearTimeout(timeoutId);
+                if (!r.ok) throw new Error('HTTP Error ' + r.status);
+                return r.json();
+            });
+    }
 
     // ============================================================
     // DATA NORMALIZATION
