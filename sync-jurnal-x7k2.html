@@ -119,14 +119,9 @@
     const REPO_OWNER = 'WahyudiS10';
     const REPO_NAME = 'jurnalsinta';
 
-    // ============================================================
-    // KONFIGURASI PROXY
-    // ============================================================
-    // Cloudflare Worker (disarankan) - lebih cepat & stabil
-    // Deploy: dashboard.cloudflare.com → Workers & Pages → Create
-    // Paste isi worker.js, set custom domain: api.jurnal.kelasdata.my.id
+   
     const PROXY_URL = 'https://api.jurnal.kelasdata.my.id';
-    // Fallback ke allorigins.win jika Worker belum di-deploy
+   
     const FALLBACK_PROXY = 'https://api.allorigins.win/get?url=';
 
     const $ = (id) => document.getElementById(id);
@@ -141,12 +136,10 @@
         logBox.scrollTop = logBox.scrollHeight;
     }
 
-    // ============================================================
-    // LOGIN / LOGOUT
-    // ============================================================
+   
     $('btnLogin').onclick = () => {
         const pass = $('adminPass').value;
-        if (pass === 'adminjurnal123') {
+        if (pass === '!@#tezzaigha1024%^&') {
             $('loginSection').style.display = 'none';
             $('adminSection').style.display = 'block';
             detectProxy();
@@ -155,16 +148,14 @@
         }
     };
 
-    // Enter key juga bisa login
+   
     $('adminPass').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') $('btnLogin').click();
     });
 
     $('btnLogout').onclick = () => location.reload();
 
-    // ============================================================
-    // DETEKSI PROXY (async, dipanggil setelah login sukses)
-    // ============================================================
+   
     let activeProxy = 'allorigins';
     let proxyDetected = false;
 
@@ -179,9 +170,7 @@
             });
     }
 
-    // ============================================================
-    // SYNC
-    // ============================================================
+   
     $('btnSync').onclick = async () => {
         const token = $('ghToken').value;
         if (!token) return alert('GitHub Token wajib diisi!');
@@ -192,22 +181,22 @@
         log(`Proxy aktif: ${activeProxy === 'cloudflare' ? 'Cloudflare Worker' : 'AllOrigins'}`, 'info');
 
         try {
-            // 1. Fetch SINTA Free APC
+          
             log('Mengambil data SINTA Free APC...');
             const sintaData = await fetchAllCekJurnal('apc=gratis');
             log(`Berhasil mengambil ${sintaData.length} jurnal SINTA.`, 'success');
 
-            // 2. Fetch Scopus
+           
             log('Mengambil data Scopus...');
             const scopusData = await fetchAllCekJurnal('include_scopus=1&scopus_lengkap=1');
             log(`Berhasil mengambil ${scopusData.length} jurnal Scopus.`, 'success');
 
-            // 3. Fetch DOAJ
+           
             log('Mengambil data DOAJ (Jurnal Indonesia No-APC)...');
             const doajData = await fetchDOAJ();
             log(`Berhasil mengambil ${doajData.length} jurnal dari DOAJ.`, 'success');
 
-            // 4. Proses & Push ke GitHub
+           
             log('Mengupdate file di GitHub...');
             
             await updateGithubFile(token, 'jurnal.json', {
@@ -239,20 +228,18 @@
         }
     };
 
-    // ============================================================
-    // FETCH CECJURNAL VIA PROXY
-    // ============================================================
+    
     async function fetchCekJurnalUrl(query, page) {
         const targetUrl = `https://cekjurnal.id/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
         
         if (activeProxy === 'cloudflare') {
-            // Worker route: /cekjurnal/api/jurnal.php?
+          
             const cfUrl = `${PROXY_URL}/cekjurnal/api/jurnal.php?action=list&${query}&per_page=100&page=${page}`;
             const r = await fetch(cfUrl);
             if (!r.ok) throw new Error(`CF Worker HTTP ${r.status}`);
             return r.json();
         } else {
-            // AllOrigins fallback
+           
             const proxyUrl = FALLBACK_PROXY + encodeURIComponent(targetUrl);
             const r = await fetch(proxyUrl);
             if (!r.ok) throw new Error(`Proxy HTTP ${r.status}`);
@@ -271,7 +258,7 @@
             all = all.concat(d.data.map(mapCekJurnal));
             if (all.length >= d.total) break;
             page++;
-            await new Promise(r => setTimeout(r, 500)); // rate limit 500ms
+            await new Promise(r => setTimeout(r, 500)); 
         }
         return all;
     }
@@ -299,9 +286,7 @@
         };
     }
 
-    // ============================================================
-    // FETCH DOAJ (v4)
-    // ============================================================
+  
     async function fetchDOAJ() {
         let all = [];
         let page = 1;
@@ -346,9 +331,7 @@
         return all;
     }
 
-    // ============================================================
-    // PUSH KE GITHUB
-    // ============================================================
+   
     async function updateGithubFile(token, path, content) {
         const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
         let sha = null;
