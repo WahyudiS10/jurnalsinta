@@ -144,11 +144,37 @@
         }));
     }
 
-    // Hitung frekuensi dari frekuensi_bulan atau frekuensi_raw
+    // Hitung frekuensi dari frekuensi (string), frekuensi_bulan (array), atau frekuensi_raw
     function getFrekuensiCount(j) {
+        // 1. Cek frekuensi_bulan (array dari cekjurnal.id)
         if (Array.isArray(j.frekuensi_bulan) && j.frekuensi_bulan.length > 0) {
             return j.frekuensi_bulan.length;
         }
+        
+        // 2. Cek frekuensi (string format: "2x setahun", "12x setahun", null, "Continuous", dll)
+        if (j.frekuensi && j.frekuensi !== 'n/a' && j.frekuensi !== null && j.frekuensi !== 'Tidak Diketahui') {
+            const freq = String(j.frekuensi).toLowerCase();
+            
+            // Continuous
+            if (freq.includes('continuous') || freq.includes('kontinu')) return 0;
+            
+            // Tidak diketahui
+            if (freq === 'n/a' || freq === '' || freq === 'tidak diketahui') return -1;
+            
+            // Extract angka dari "Xx setahun" format
+            const match = freq.match(/(\d+)x\s*setahun/);
+            if (match) {
+                return parseInt(match[1], 10);
+            }
+            
+            // Cek apakah ada angka di string
+            const numMatch = freq.match(/\d+/);
+            if (numMatch) {
+                return parseInt(numMatch[0], 10);
+            }
+        }
+        
+        // 3. Cek frekuensi_raw
         if (j.frekuensi_raw) {
             const raw = String(j.frekuensi_raw).toLowerCase();
             if (raw.includes('continuous') || raw.includes('kontinu')) return 0;
@@ -156,7 +182,8 @@
             const parts = raw.split(';').filter(x => x.trim());
             return parts.length;
         }
-        return -1;
+        
+        return -1; // tidak diketahui
     }
 
     
@@ -232,7 +259,8 @@
 
     function getFrekuensiBadge(j) {
         const count = getFrekuensiCount(j);
-        const isContinuous = count === 0 && (j.frekuensi_raw || '').toLowerCase().includes('continuous');
+        const frekuensiStr = (j.frekuensi || j.frekuensi_raw || '').toLowerCase();
+        const isContinuous = count === 0 && (frekuensiStr.includes('continuous') || frekuensiStr.includes('kontinu'));
         const isUnknown = count === -1;
         const isFastTrack = j.fast_track === true;
 
@@ -482,7 +510,8 @@
             if (frekFilter) {
                 list = list.filter(j => {
                     const count = getFrekuensiCount(j);
-                    const isContinuous = count === 0 && (j.frekuensi_raw || '').toLowerCase().includes('continuous');
+                    const frekuensiStr = (j.frekuensi || j.frekuensi_raw || '').toLowerCase();
+                    const isContinuous = count === 0 && (frekuensiStr.includes('continuous') || frekuensiStr.includes('kontinu'));
                     const isUnknown = count === -1;
                     
                     switch (frekFilter) {
