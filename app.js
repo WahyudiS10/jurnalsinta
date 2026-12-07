@@ -428,8 +428,10 @@
                 // Toggle Filter Visibility
                 const sintaFilters = $('#sintaFilters');
                 const scopusFilters = $('#scopusFilters');
+                const doajFilters = $('#doajFilters');
                 if (sintaFilters) sintaFilters.style.display = state.currentTab === 'sinta' ? 'block' : 'none';
                 if (scopusFilters) scopusFilters.style.display = state.currentTab === 'scopus' ? 'block' : 'none';
+                if (doajFilters) doajFilters.style.display = state.currentTab === 'doaj' ? 'block' : 'none';
 
                 const activeTabName = $('#activeTabName');
                 if (activeTabName) activeTabName.textContent = btn.querySelector('span')?.textContent || '';
@@ -474,7 +476,19 @@
             filterFrekuensiScopus.onchange = () => { applyInternalFilters(); render(); };
         }
 
-       
+        // Filter APC DOAJ
+        const filterApcDoaj = $('#filterApcDoaj');
+        if (filterApcDoaj) {
+            filterApcDoaj.onchange = () => { applyInternalFilters(); render(); }
+        }
+
+        // Filter Frekuensi DOAJ
+        const filterFrekuensiDoaj = $('#filterFrekuensiDoaj');
+        if (filterFrekuensiDoaj) {
+            filterFrekuensiDoaj.onchange = () => { applyInternalFilters(); render(); }
+        }
+
+        
         const sortData = $('#sortData');
         if (sortData) {
             sortData.onchange = () => { applyInternalFilters(); render(); };
@@ -537,7 +551,8 @@
 
         
         const apcFilterId = state.currentTab === 'sinta' ? 'filterApcSinta' : 
-                            state.currentTab === 'scopus' ? 'filterApcScopus' : null;
+                            state.currentTab === 'scopus' ? 'filterApcScopus' :
+                            state.currentTab === 'doaj' ? 'filterApcDoaj' : null;
         if (apcFilterId) {
             const apcFilter = document.getElementById(apcFilterId)?.value;
             if (apcFilter === 'free') {
@@ -549,7 +564,8 @@
 
         // Frekuensi Filter (per tab)
         const frekFilterId = state.currentTab === 'sinta' ? 'filterFrekuensiSinta' : 
-                             state.currentTab === 'scopus' ? 'filterFrekuensiScopus' : null;
+                             state.currentTab === 'scopus' ? 'filterFrekuensiScopus' :
+                             state.currentTab === 'doaj' ? 'filterFrekuensiDoaj' : null;
         if (frekFilterId) {
             const frekFilter = document.getElementById(frekFilterId)?.value;
             if (frekFilter) {
