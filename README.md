@@ -33,8 +33,6 @@ jurnal_sinta/
 
 ## Data
 
-Semua data dari [CekJurnal.id](https://cekjurnal.id) — platform integritas publikasi ilmiah Perpustakaan Politeknik Negeri Semarang.
-
 | Dataset | Jumlah | Sumber |
 |---------|--------|--------|
 | Jurnal SINTA Free APC | 403 | `cekjurnal.id/jurnal-gratis` |
@@ -95,4 +93,4 @@ File `CNAME` sudah termasuk di repository.
 
 ## Lisensi
 
-Data jurnal di bawah hak **CekJurnal.id**. Website ini hanya menampilkan data sebagai referensi — verifikasi selalu dilakukan di website resmi jurnal.
+Coder by T3zz41gh424 -> Website ini hanya menampilkan data sebagai referensi — verifikasi selalu dilakukan di website resmi jurnal.
