@@ -140,6 +140,7 @@
             bahasa: j.bahasa || 'EN',
             scope: Array.isArray(j.scope) ? j.scope : [],
             fast_track: false,
+            apc_value: j.apc !== undefined ? j.apc : undefined,
             updated_at: j.updated_at || ''
         }));
     }
@@ -314,15 +315,25 @@
     }
 
     function getApcBadge(j) {
-       
         if (j.apc_value === 0 || j.apc_value === '0' || !j.apc_value) {
-            return '<span class="apc-badge apc-free">FREE APC</span>';
+            return '<span class="apc-badge apc-free"><i class="fa-solid fa-check"></i> FREE APC</span>';
         }
         const amount = Number(j.apc_value);
         if (amount > 0) {
-            return `<span class="apc-badge apc-paid">Rp ${amount.toLocaleString('id-ID')}</span>`;
+            return `<span class="apc-badge apc-paid" title="Biaya artikel: Rp ${amount.toLocaleString('id-ID')}"><i class="fa-solid fa-money-bill-wave"></i> Rp ${amount.toLocaleString('id-ID')}</span>`;
         }
         return '';
+    }
+
+    function formatApcValue(j) {
+        if (j.apc_value === 0 || j.apc_value === '0' || !j.apc_value) {
+            return '<span style="color:#10b981;font-weight:600;">Gratis</span>';
+        }
+        const amount = Number(j.apc_value);
+        if (amount > 0) {
+            return `<span style="color:#f97316;font-weight:700;">Rp ${amount.toLocaleString('id-ID')}</span><br><small style="opacity:0.7;">Biaya Artikel (APC)</small>`;
+        }
+        return '-';
     }
 
     function getScopusMeta(j) {
@@ -366,7 +377,7 @@
             </div>
             <div class="detail-grid">
                 <div class="info-item"><span class="label">Peringkat</span><span class="value">${getRankText(j)}</span></div>
-                <div class="info-item"><span class="label">APC</span><span class="value">${j.apc_value ? (Number(j.apc_value) === 0 ? 'Gratis' : 'Rp ' + Number(j.apc_value).toLocaleString('id-ID')) : '-'}</span></div>
+                <div class="info-item"><span class="label">APC / Biaya Artikel</span><span class="value">${formatApcValue(j)}</span></div>
                 <div class="info-item"><span class="label">Frekuensi</span><span class="value">${escapeHtml(j.frekuensi || '-')}</span></div>
                 <div class="info-item"><span class="label">Fast Track</span><span class="value">${Number(j.fast_track) === 1 ? '<span class="badge fast-track-badge">Ya</span>' : 'Tidak'}</span></div>
                 <div class="info-item"><span class="label">Bahasa</span><span class="value">${escapeHtml(j.bahasa || j.sja_languages || '-')}</span></div>
