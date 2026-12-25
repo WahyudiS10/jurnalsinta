@@ -2,19 +2,13 @@
 
 (function () {
     'use strict';
-
-   
+ 
     const CONFIG = {
-      
         logEndpoint: 'https://jurnalfinder-proxy.wahyudisofyan899.workers.dev/log-visit',
-       
         fallbackEndpoint: 'https://api.jurnal.kelasdata.my.id/github-log',
-       
         sessionKey: 'jf_session_id',
-       
         sentFlagKey: 'jf_log_sent'
     };
-
    
     function getSessionId() {
         let sid = sessionStorage.getItem(CONFIG.sessionKey);
@@ -47,8 +41,7 @@
     function markLogSent() {
         sessionStorage.setItem(CONFIG.sentFlagKey, '1');
     }
-
-    
+  
     async function sendVisitLog() {
         if (hasSentLog()) return; 
 
